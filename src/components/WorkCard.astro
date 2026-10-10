@@ -1,0 +1,156 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import WorkVisual from '@/components/mockups/WorkVisual.astro';
+import type { CaseStudy } from '@/data/work';
+
+interface Props {
+  study: CaseStudy;
+  featured?: boolean;
+}
+
+const { study, featured = false } = Astro.props;
+---
+
+<article class:list={['work-card', { 'work-card--featured': featured }]}>
+  <a href={`/work/${study.slug}`} class="work-card__link">
+    <div class="work-card__media">
+      <WorkVisual visual={study.visual} />
+      {study.placeholder && <span class="tag tag--accent work-card__flag">Placeholder case study</span>}
+    </div>
+    <div class="work-card__body">
+      <p class="work-card__meta mono">
+        {study.sector} · {study.services[0]}
+      </p>
+      <h3 class="work-card__title">
+        {study.title}
+        <Icon name="arrow-up-right" size={20} class="work-card__arrow" />
+      </h3>
+      <p class="work-card__summary">{study.summary}</p>
+      <ol class="work-card__steps" role="list" aria-label="Case study structure">
+        {['Challenge', 'Strategy', 'Solution', 'Outcome'].map((s) => <li>{s}</li>)}
+      </ol>
+    </div>
+  </a>
+</article>
+
+<style>
+  .work-card {
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    overflow: hidden;
+    transition:
+      border-color var(--dur) var(--ease-out),
+      box-shadow var(--dur) var(--ease-out);
+  }
+
+  .work-card:hover,
+  .work-card:focus-within {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .work-card__link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius: inherit;
+  }
+
+  .work-card__link:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .work-card__media {
+    position: relative;
+    aspect-ratio: 16 / 11;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .work-card__flag {
+    position: absolute;
+    left: 14px;
+    top: 14px;
+    z-index: 2;
+    background: var(--bg-elevated);
+  }
+
+  .work-card__body {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-5) var(--space-5) var(--space-6);
+  }
+
+  .work-card__meta {
+    font-size: var(--text-xs);
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+  }
+
+  .work-card__title {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-3);
+    font-size: var(--text-xl);
+    letter-spacing: -0.025em;
+  }
+
+  .work-card__title :global(.work-card__arrow) {
+    flex: none;
+    margin-top: 4px;
+    color: var(--text-muted);
+    transition:
+      transform var(--dur) var(--ease-out),
+      color var(--dur);
+  }
+
+  .work-card:hover :global(.work-card__arrow) {
+    color: var(--accent);
+    transform: translate(2px, -2px);
+  }
+
+  .work-card__summary {
+    color: var(--text-muted);
+  }
+
+  .work-card__steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 4px;
+    margin-top: var(--space-2);
+    font-size: var(--text-xs);
+    color: var(--text-2);
+  }
+
+  .work-card__steps li {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .work-card__steps li + li::before {
+    content: '→';
+    color: var(--accent);
+  }
+
+  @media (min-width: 1024px) {
+    .work-card--featured .work-card__link {
+      flex-direction: row;
+    }
+
+    .work-card--featured .work-card__media {
+      flex: 1.4;
+      aspect-ratio: auto;
+      min-height: 420px;
+      border-bottom: 0;
+      border-right: 1px solid var(--border);
+    }
+
+    .work-card--featured .work-card__body {
+      flex: 1;
+      align-content: center;
+      padding: var(--space-7);
+    }
+  }
+</style>

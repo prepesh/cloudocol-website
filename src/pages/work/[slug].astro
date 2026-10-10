@@ -1,0 +1,394 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import WorkVisual from '@/components/mockups/WorkVisual.astro';
+import WorkCard from '@/components/WorkCard.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { work, type CaseStudy } from '@/data/work';
+
+export const getStaticPaths = (() => work.map((study) => ({ params: { slug: study.slug }, props: { study } }))) satisfies GetStaticPaths;
+
+interface Props {
+  study: CaseStudy;
+}
+
+const { study } = Astro.props;
+const others = work.filter((w) => w.slug !== study.slug).slice(0, 2);
+
+const chapters = [
+  { id: 'challenge', n: '01', title: 'Challenge' },
+  { id: 'strategy', n: '02', title: 'Strategy' },
+  { id: 'solution', n: '03', title: 'Solution' },
+  { id: 'outcome', n: '04', title: 'Outcome' },
+];
+---
+
+<BaseLayout
+  title={`${study.title}${study.placeholder ? ' (placeholder)' : ''}`}
+  description={study.summary}
+  type="article"
+  noindex={study.placeholder}
+>
+  <article>
+    <header class="cs-head">
+      <div class="container">
+        <a href="/work" class="cs-back">
+          <Icon name="arrow-left" size={16} />
+          All work
+        </a>
+        {
+          study.placeholder && (
+            <p class="cs-flag" role="note">
+              <Icon name="info" size={16} />
+              <span>
+                <strong>Placeholder case study.</strong> This page shows the structure of a Cloudocol case study. It does not describe a
+                real client, project, or result, and will be replaced with verified, client-approved details.
+              </span>
+            </p>
+          )
+        }
+        <p class="eyebrow">{study.sector}</p>
+        <h1 class="cs-title">{study.title}</h1>
+        <p class="lead cs-lead">{study.summary}</p>
+        <dl class="cs-meta">
+          <div>
+            <dt>Industry</dt>
+            <dd>{study.sector}</dd>
+          </div>
+          <div>
+            <dt>Services</dt>
+            <dd>{study.services.join(', ')}</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd>{study.placeholder ? 'Placeholder' : 'Verified'}</dd>
+          </div>
+        </dl>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="cs-visual">
+        <WorkVisual visual={study.visual} />
+        <p class="cs-visual__note">Illustrative interface · sample data</p>
+      </div>
+    </div>
+
+    <div class="container cs-body">
+      <nav class="cs-toc" aria-label="Case study sections">
+        <ol role="list">
+          {
+            chapters.map((c) => (
+              <li>
+                <a href={`#${c.id}`}>
+                  <span class="mono">{c.n}</span>
+                  {c.title}
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+
+      <div class="cs-chapters">
+        <section id="challenge" class="cs-chapter" aria-labelledby="challenge-title">
+          <p class="cs-n mono">01</p>
+          <h2 id="challenge-title" class="h3">Challenge</h2>
+          <p class="cs-text">{study.challenge}</p>
+        </section>
+
+        <section id="strategy" class="cs-chapter" aria-labelledby="strategy-title">
+          <p class="cs-n mono">02</p>
+          <h2 id="strategy-title" class="h3">Strategy</h2>
+          <ul role="list" class="cs-list">{study.strategy.map((s) => <li>{s}</li>)}</ul>
+        </section>
+
+        <section id="solution" class="cs-chapter" aria-labelledby="solution-title">
+          <p class="cs-n mono">03</p>
+          <h2 id="solution-title" class="h3">Solution</h2>
+          <ul role="list" class="cs-list">{study.solution.map((s) => <li>{s}</li>)}</ul>
+        </section>
+
+        <section id="outcome" class="cs-chapter" aria-labelledby="outcome-title">
+          <p class="cs-n mono">04</p>
+          <h2 id="outcome-title" class="h3">Outcome</h2>
+          {
+            study.outcomes.length ? (
+              <ul role="list" class="cs-list">
+                {study.outcomes.map((o) => (
+                  <li>{o}</li>
+                ))}
+              </ul>
+            ) : (
+              <div class="cs-empty">
+                <Icon name="clock" size={18} />
+                <p>
+                  Outcomes will be published here once they have been measured and verified with the client. We do not publish
+                  estimated or unverified results.
+                </p>
+              </div>
+            )
+          }
+        </section>
+      </div>
+    </div>
+  </article>
+
+  {
+    others.length > 0 && (
+      <section class="section section--surface">
+        <div class="container">
+          <h2 class="h3 cs-more-title">More work</h2>
+          <div class="cs-more">
+            {others.map((o) => (
+              <WorkCard study={o} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .cs-head {
+    padding-top: clamp(2rem, 1.5rem + 3vw, 4rem);
+    padding-bottom: var(--space-7);
+  }
+
+  .cs-head .container {
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+  }
+
+  .cs-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+
+  .cs-back:hover {
+    color: var(--text);
+  }
+
+  .cs-flag {
+    display: flex;
+    gap: 10px;
+    max-width: 72ch;
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--accent-line);
+    background: var(--accent-soft);
+    font-size: var(--text-sm);
+    color: var(--text);
+  }
+
+  .cs-flag :global(svg) {
+    flex: none;
+    margin-top: 2px;
+    color: var(--accent-text);
+  }
+
+  .cs-title {
+    font-size: var(--text-3xl);
+    line-height: 1.04;
+    letter-spacing: var(--tracking-tight);
+    max-width: 20ch;
+  }
+
+  .cs-lead {
+    max-width: 60ch;
+  }
+
+  .cs-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-7);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--border);
+    width: 100%;
+  }
+
+  .cs-meta dt {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .cs-meta dd {
+    font-weight: 500;
+  }
+
+  .cs-visual {
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    aspect-ratio: 16 / 8;
+    min-height: 280px;
+    position: relative;
+  }
+
+  .cs-visual__note {
+    position: absolute;
+    right: 14px;
+    bottom: 12px;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    background: var(--bg-elevated);
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border);
+  }
+
+  .cs-body {
+    display: grid;
+    gap: var(--space-7);
+    padding-block: var(--section-y);
+  }
+
+  .cs-toc ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .cs-toc a {
+    display: inline-flex;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--text-2);
+  }
+
+  .cs-toc a:hover {
+    border-color: var(--accent-line);
+    color: var(--text);
+  }
+
+  .cs-toc .mono {
+    color: var(--accent-text);
+  }
+
+  .cs-chapters {
+    display: grid;
+  }
+
+  .cs-chapter {
+    display: grid;
+    gap: var(--space-3);
+    padding-block: var(--space-7);
+    border-top: 1px solid var(--border);
+  }
+
+  .cs-n {
+    font-size: var(--text-xs);
+    color: var(--accent-text);
+  }
+
+  .cs-text,
+  .cs-list {
+    max-width: 66ch;
+    font-size: var(--text-md);
+    color: var(--text-2);
+  }
+
+  .cs-list {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .cs-list li {
+    display: flex;
+    gap: 12px;
+  }
+
+  .cs-list li::before {
+    content: '';
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-top: 0.6em;
+    border-radius: 2px;
+    background: var(--accent);
+  }
+
+  .cs-empty {
+    display: flex;
+    gap: 12px;
+    max-width: 66ch;
+    padding: var(--space-5);
+    border-radius: var(--radius-md);
+    border: 1px dashed var(--border-strong);
+    color: var(--text-2);
+  }
+
+  .cs-empty :global(svg) {
+    flex: none;
+    margin-top: 2px;
+    color: var(--text-muted);
+  }
+
+  .cs-more-title {
+    margin-bottom: var(--space-6);
+  }
+
+  .cs-more {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  @media (min-width: 800px) {
+    .cs-more {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .cs-body {
+      grid-template-columns: 220px 1fr;
+      gap: var(--space-9);
+    }
+
+    .cs-toc {
+      position: sticky;
+      top: calc(var(--header-h) + 2rem);
+      align-self: start;
+    }
+
+    .cs-toc ol {
+      flex-direction: column;
+    }
+
+    .cs-toc a {
+      border: 0;
+      padding: 6px 0;
+    }
+
+    .cs-chapter {
+      grid-template-columns: 60px 1fr;
+      column-gap: var(--space-5);
+    }
+
+    .cs-chapter > :not(.cs-n) {
+      grid-column: 2;
+    }
+
+    .cs-n {
+      grid-row: span 2;
+      padding-top: 8px;
+    }
+  }
+</style>

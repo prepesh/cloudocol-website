@@ -1,0 +1,144 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import ContactForm from '@/components/ContactForm.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { site } from '@/config/site';
+
+const next = [
+  { title: 'We read every inquiry', body: 'Your message goes to the people who will scope the work — not a sales queue.' },
+  { title: 'A focused first conversation', body: 'We ask about goals, users, constraints, and what success should look like.' },
+  { title: 'A clear recommendation', body: 'You get our view of the problem and a practical path forward — even if that is not a large build.' },
+];
+---
+
+<BaseLayout
+  title="Contact"
+  description="Tell Cloudocol about your business challenge. Start a project in SaaS, custom software, AI automation, system integration, or digital transformation."
+>
+  <PageHeader
+    eyebrow="Contact"
+    title="Have a Complex Problem? Let's Build the Solution."
+    lead="Tell us about your business challenges, and let's explore how the right technology can move your business forward."
+  />
+
+  <section class="section">
+    <div class="container contact">
+      <aside class="contact__aside">
+        <h2 class="h3">What happens next</h2>
+        <ol role="list" class="contact__steps">
+          {
+            next.map((n, i) => (
+              <li>
+                <span class="mono">{String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <h3>{n.title}</h3>
+                  <p>{n.body}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+        <div class="contact__direct">
+          <p class="eyebrow">Prefer email?</p>
+          <a href={`mailto:${site.email}`} class="contact__email">
+            <Icon name="mail" size={18} />
+            {site.email}
+          </a>
+          <ul role="list" class="contact__social">
+            {
+              site.social.map((s) => (
+                <li>
+                  <a href={s.href} target="_blank" rel="noopener noreferrer" class="link">
+                    {s.label}
+                    <span class="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </aside>
+      <ContactForm id="contact-form" />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact {
+    display: grid;
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  .contact__aside {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .contact__steps {
+    display: grid;
+    border-top: 1px solid var(--border);
+  }
+
+  .contact__steps li {
+    display: flex;
+    gap: var(--space-4);
+    padding-block: var(--space-5);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .contact__steps .mono {
+    font-size: var(--text-xs);
+    color: var(--accent-text);
+    padding-top: 3px;
+  }
+
+  .contact__steps h3 {
+    font-size: var(--text-base);
+    margin-bottom: 4px;
+  }
+
+  .contact__steps p {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+
+  .contact__direct {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .contact__email {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    font-size: var(--text-lg);
+    font-weight: 550;
+    border-bottom: 1px solid var(--border-strong);
+    padding-bottom: 2px;
+  }
+
+  .contact__email:hover {
+    border-color: var(--accent);
+  }
+
+  .contact__social {
+    display: flex;
+    gap: var(--space-5);
+    font-size: var(--text-sm);
+  }
+
+  @media (min-width: 1024px) {
+    .contact {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: var(--space-9);
+    }
+
+    .contact__aside {
+      position: sticky;
+      top: calc(var(--header-h) + 2rem);
+    }
+  }
+</style>

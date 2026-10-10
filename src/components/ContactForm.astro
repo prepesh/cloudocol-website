@@ -1,0 +1,396 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import { site } from '@/config/site';
+import { services } from '@/data/services';
+
+interface Props {
+  id?: string;
+}
+
+const { id = 'inquiry' } = Astro.props;
+const endpoint = site.formEndpoint || '';
+---
+
+<div class="form-card" id={id} data-form-root>
+  <form class="form" novalidate data-form data-endpoint={endpoint} data-email={site.email} aria-describedby={`${id}-intro`}>
+    <div class="form__head">
+      <h3 class="form__title">Tell us about your project</h3>
+      <p class="form__intro" id={`${id}-intro`}>Fields marked <span aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>
+    </div>
+
+    <div class="form__alert" role="alert" data-form-error hidden>
+      <Icon name="circle-alert" size={18} />
+      <div>
+        <p class="form__alert-title" data-form-error-title>Something went wrong.</p>
+        <p data-form-error-text>Please try again.</p>
+      </div>
+    </div>
+
+    <div class="form__row">
+      <div class="field">
+        <label for={`${id}-name`}>Name <span aria-hidden="true">*</span></label>
+        <input id={`${id}-name`} name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby={`${id}-name-err`} />
+        <p class="field__error" id={`${id}-name-err`} data-error-for="name"></p>
+      </div>
+      <div class="field">
+        <label for={`${id}-email`}>Work email <span aria-hidden="true">*</span></label>
+        <input
+          id={`${id}-email`}
+          name="email"
+          type="email"
+          autocomplete="email"
+          inputmode="email"
+          required
+          maxlength="200"
+          aria-describedby={`${id}-email-err`}
+        />
+        <p class="field__error" id={`${id}-email-err`} data-error-for="email"></p>
+      </div>
+    </div>
+
+    <div class="form__row">
+      <div class="field">
+        <label for={`${id}-company`}>Company <span aria-hidden="true">*</span></label>
+        <input
+          id={`${id}-company`}
+          name="company"
+          type="text"
+          autocomplete="organization"
+          required
+          maxlength="160"
+          aria-describedby={`${id}-company-err`}
+        />
+        <p class="field__error" id={`${id}-company-err`} data-error-for="company"></p>
+      </div>
+      <div class="field">
+        <label for={`${id}-service`}>Area of interest <span class="field__opt">Optional</span></label>
+        <div class="field__select">
+          <select id={`${id}-service`} name="service" data-service-select>
+            <option value="">Not sure yet</option>
+            {services.map((s) => <option value={s.id}>{s.title}</option>)}
+          </select>
+          <Icon name="chevron-down" size={16} />
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for={`${id}-message`}>Project requirements <span aria-hidden="true">*</span></label>
+      <textarea
+        id={`${id}-message`}
+        name="message"
+        rows="5"
+        required
+        minlength="20"
+        maxlength="4000"
+        placeholder="What problem are you trying to solve? Who are the users, and what does success look like?"
+        aria-describedby={`${id}-message-hint ${id}-message-err`}></textarea>
+      <div class="field__meta">
+        <p class="field__error" id={`${id}-message-err`} data-error-for="message"></p>
+        <p class="field__hint" id={`${id}-message-hint`}><span data-count>0</span> / 4000</p>
+      </div>
+    </div>
+
+    <div class="field field--hp" aria-hidden="true">
+      <label for={`${id}-website`}>Website</label>
+      <input id={`${id}-website`} name="website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <div class="form__foot">
+      <p class="form__legal">
+        By submitting, you agree to our <a href="/privacy" class="link">Privacy Policy</a>. We only use your details to respond to your
+        inquiry.
+      </p>
+      <button type="submit" class="btn btn--primary btn--lg form__submit" data-submit>
+        <span class="form__spinner" aria-hidden="true"></span>
+        <span data-submit-label>Send inquiry</span>
+        <Icon name="arrow-right" class="btn__arrow" />
+      </button>
+    </div>
+    <p class="sr-only" role="status" aria-live="polite" data-form-status></p>
+  </form>
+
+  <div class="form-success" data-form-success hidden tabindex="-1">
+    <span class="form-success__icon"><Icon name="check" size={26} strokeWidth={2.4} /></span>
+    <h3 class="form__title" data-success-title>Thank you — your inquiry is on its way.</h3>
+    <p class="muted" data-success-text>We'll review your requirements and get back to you at the email address you provided.</p>
+    <button type="button" class="btn btn--secondary" data-form-reset>Send another inquiry</button>
+  </div>
+</div>
+
+<script>
+  import '@/scripts/form';
+</script>
+
+<style>
+  .form-card {
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    box-shadow: var(--shadow-lg);
+    padding: clamp(1.25rem, 0.8rem + 2vw, 2.25rem);
+  }
+
+  .form {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .form__head {
+    display: grid;
+    gap: 4px;
+  }
+
+  .form__title {
+    font-size: var(--text-xl);
+    letter-spacing: -0.025em;
+  }
+
+  .form__intro {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+
+  .form__row {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  @media (min-width: 560px) {
+    .form__row {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .field {
+    display: grid;
+    gap: 7px;
+    align-content: start;
+  }
+
+  .field label {
+    font-size: var(--text-sm);
+    font-weight: 550;
+    color: var(--text);
+  }
+
+  .field label span[aria-hidden] {
+    color: var(--accent-text);
+  }
+
+  .field__opt {
+    margin-left: 4px;
+    font-weight: 400;
+    color: var(--text-muted);
+  }
+
+  .field input,
+  .field textarea,
+  .field select {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 1rem;
+    transition:
+      border-color var(--dur-fast),
+      box-shadow var(--dur-fast),
+      background-color var(--dur-fast);
+  }
+
+  .field textarea {
+    resize: vertical;
+    min-height: 140px;
+    line-height: 1.5;
+  }
+
+  .field ::placeholder {
+    color: var(--text-muted);
+    opacity: 0.85;
+  }
+
+  .field input:hover,
+  .field textarea:hover,
+  .field select:hover {
+    border-color: var(--text-muted);
+  }
+
+  .field input:focus,
+  .field textarea:focus,
+  .field select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+    background: var(--bg-elevated);
+  }
+
+  .field [aria-invalid='true'] {
+    border-color: var(--danger);
+  }
+
+  .field [aria-invalid='true']:focus {
+    box-shadow: 0 0 0 3px var(--danger-soft);
+  }
+
+  .field__select {
+    position: relative;
+  }
+
+  .field__select select {
+    appearance: none;
+    padding-right: 40px;
+    cursor: pointer;
+  }
+
+  .field__select :global(svg) {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: var(--text-muted);
+  }
+
+  .field select option {
+    background: var(--bg-elevated);
+    color: var(--text);
+  }
+
+  .field__meta {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .field__error {
+    font-size: var(--text-sm);
+    color: var(--danger);
+    min-height: 0;
+  }
+
+  .field__error:empty {
+    display: none;
+  }
+
+  .field__hint {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .field--hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .form__alert {
+    display: flex;
+    gap: 12px;
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--danger);
+    background: var(--danger-soft);
+    color: var(--text);
+    font-size: var(--text-sm);
+  }
+
+  .form__alert[hidden] {
+    display: none;
+  }
+
+  .form__alert :global(svg) {
+    flex: none;
+    color: var(--danger);
+  }
+
+  .form__alert-title {
+    font-weight: 600;
+  }
+
+  .form__foot {
+    display: grid;
+    gap: var(--space-4);
+    align-items: center;
+  }
+
+  @media (min-width: 640px) {
+    .form__foot {
+      grid-template-columns: 1fr auto;
+      gap: var(--space-6);
+    }
+  }
+
+  .form__legal {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .form__submit {
+    position: relative;
+  }
+
+  .form__spinner {
+    display: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    animation: spin 0.7s linear infinite;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .form[aria-busy='true'] .form__spinner {
+    display: inline-block;
+  }
+
+  .form[aria-busy='true'] .form__submit :global(.btn__arrow) {
+    display: none;
+  }
+
+  .form-success {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-4);
+    padding-block: var(--space-6);
+    animation: success-in 500ms var(--ease-out);
+  }
+
+  .form-success:focus {
+    outline: none;
+  }
+
+  .form-success[hidden] {
+    display: none;
+  }
+
+  @keyframes success-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+
+  .form-success__icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--on-accent);
+    box-shadow: 0 0 0 8px var(--accent-soft);
+  }
+</style>

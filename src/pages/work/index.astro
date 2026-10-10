@@ -1,0 +1,73 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import WorkCard from '@/components/WorkCard.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { work } from '@/data/work';
+
+const hasPlaceholders = work.some((w) => w.placeholder);
+---
+
+<BaseLayout title="Featured Work" description="Case studies from Cloudocol Technologies, structured as Challenge → Strategy → Solution → Outcome.">
+  <PageHeader
+    eyebrow="Featured work"
+    title="Challenge. Strategy. Solution. Outcome."
+    lead="Each case study follows the discipline we bring to every engagement — from a clearly defined problem to a verified result."
+  >
+    {
+      hasPlaceholders && (
+        <p class="work-note">
+          <Icon name="info" size={16} />
+          Verified case studies are being prepared with client approval. The entries below are labelled placeholders that show the
+          structure — they do not describe real clients or results.
+        </p>
+      )
+    }
+  </PageHeader>
+
+  <section class="section">
+    <div class="container work-grid">
+      {
+        work.map((study, i) => (
+          <div data-reveal style={`--reveal-i:${i % 2}`}>
+            <WorkCard study={study} />
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <CtaBand title="Your project could be the next case study." />
+</BaseLayout>
+
+<style>
+  .work-note {
+    display: flex;
+    gap: 10px;
+    max-width: 70ch;
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    border: 1px dashed var(--border-strong);
+    background: var(--bg-elevated);
+    font-size: var(--text-sm);
+    color: var(--text-2);
+  }
+
+  .work-note :global(svg) {
+    flex: none;
+    margin-top: 2px;
+    color: var(--accent-text);
+  }
+
+  .work-grid {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  @media (min-width: 800px) {
+    .work-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
