@@ -1,4 +1,5 @@
 ---
+import Icon from '@/components/ui/Icon.astro';
 import { process } from '@/data/process';
 ---
 
@@ -12,6 +13,10 @@ import { process } from '@/data/process';
           Six stages that keep every project anchored to the business problem — with clear checkpoints, so you always know what is
           happening and why.
         </p>
+        <a href="/process" class="btn btn--secondary process__btn" data-reveal style="--reveal-i:3">
+          See the full process
+          <Icon name="arrow-right" class="btn__arrow" />
+        </a>
         <div class="process__now" aria-hidden="true" data-reveal style="--reveal-i:3">
           <span class="process__now-n mono" data-process-n>01</span>
           <div>
@@ -117,6 +122,11 @@ import { process } from '@/data/process';
 
   .process__now {
     display: none;
+  }
+
+  .process__btn {
+    justify-self: start;
+    margin-top: var(--space-2);
   }
 
   .steps {

@@ -1,0 +1,77 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+
+interface Props {
+  items: { q: string; a: string }[];
+}
+
+const { items } = Astro.props;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+
+<div class="faq">
+  {
+    items.map((f) => (
+      <details class="faq__item">
+        <summary>
+          <span>{f.q}</span>
+          <Icon name="plus" size={18} class="faq__icon" />
+        </summary>
+        <p>{f.a}</p>
+      </details>
+    ))
+  }
+</div>
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+<style>
+  .faq {
+    border-top: 1px solid var(--border);
+  }
+
+  .faq__item {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .faq__item summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-5) 0;
+    font-size: var(--text-md);
+    font-weight: 550;
+    letter-spacing: -0.015em;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .faq__item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq__item summary:hover {
+    color: var(--accent-text);
+  }
+
+  .faq__item :global(.faq__icon) {
+    flex: none;
+    color: var(--text-muted);
+    transition: transform var(--dur) var(--ease-out);
+  }
+
+  .faq__item[open] :global(.faq__icon) {
+    transform: rotate(45deg);
+    color: var(--accent);
+  }
+
+  .faq__item p {
+    max-width: 68ch;
+    padding-bottom: var(--space-5);
+    color: var(--text-2);
+  }
+</style>

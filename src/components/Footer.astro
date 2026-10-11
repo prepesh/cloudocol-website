@@ -10,21 +10,22 @@ const year = new Date().getFullYear();
 const columns = [
   {
     title: 'Services',
-    links: services.map((s) => ({ label: s.title, href: `/#service-${s.id}` })),
+    links: services.map((s) => ({ label: s.title, href: `/services/${s.slug}` })),
   },
   {
     title: 'Industries',
     links: [
-      ...industries.slice(0, 5).map((i) => ({ label: i.name, href: '/#industries' })),
-      { label: 'All industries', href: '/#industries' },
+      ...industries.slice(0, 5).map((i) => ({ label: i.name, href: `/industries/${i.slug}` })),
+      { label: 'All industries', href: '/industries' },
     ],
   },
   {
     title: 'Company',
     links: [
       { label: 'About', href: '/about' },
-      { label: 'Solutions', href: '/#solutions' },
-      { label: 'Our process', href: '/#process' },
+      { label: 'Services', href: '/services' },
+      { label: 'Solutions', href: '/solutions' },
+      { label: 'Our process', href: '/process' },
       { label: 'Featured work', href: '/work' },
       { label: 'Insights', href: '/insights' },
       { label: 'Contact', href: '/contact' },

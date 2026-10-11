@@ -1,0 +1,229 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import DetailHero from '@/components/detail/DetailHero.astro';
+import ApproachSteps from '@/components/detail/ApproachSteps.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import Icon from '@/components/ui/Icon.astro';
+import ServiceVisual from '@/components/mockups/ServiceVisual.astro';
+import { services } from '@/data/services';
+import { process } from '@/data/process';
+---
+
+<BaseLayout
+  title="Services"
+  description="SaaS product development, custom software, AI automation, system integration, UI/UX strategy, and digital transformation from Cloudocol Technologies."
+>
+  <DetailHero
+    crumbs={[{ label: 'Services' }]}
+    eyebrow="Services & capabilities"
+    title="Intelligent Solutions. Engineered Around Your Business."
+    lead="Six connected capabilities — used together or on their own — to plan, build, connect, and continuously improve the software your business runs on."
+    primary={{ label: 'Start a Project', href: '/contact' }}
+    secondary={{ label: 'Explore solutions', href: '/solutions' }}
+  />
+
+  <section class="section">
+    <div class="container">
+      <ol role="list" class="svc-list">
+        {
+          services.map((s, i) => (
+            <li class="svc-row" data-reveal>
+              <a href={`/services/${s.slug}`} class="svc-row__link">
+                <div class="svc-row__visual" aria-hidden="true">
+                  <ServiceVisual visual={s.visual} />
+                </div>
+                <div class="svc-row__body">
+                  <p class="svc-row__n mono">{String(i + 1).padStart(2, '0')}</p>
+                  <h2 class="svc-row__title">
+                    <span class="svc-row__icon">
+                      <Icon name={s.icon} size={20} />
+                    </span>
+                    {s.title}
+                  </h2>
+                  <p class="svc-row__summary">{s.tagline}</p>
+                  <ul role="list" class="svc-row__points">
+                    {s.points.map((p) => (
+                      <li class="tag">{p}</li>
+                    ))}
+                  </ul>
+                  <span class="svc-row__more">
+                    Explore service <Icon name="arrow-right" size={16} />
+                  </span>
+                </div>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div class="stack">
+          <p class="eyebrow" data-reveal>How we work</p>
+          <h2 class="h2" data-reveal style="--reveal-i:1">One consistent process behind every service.</h2>
+        </div>
+        <a href="/process" class="btn btn--secondary head-btn" data-reveal style="--reveal-i:2">
+          See the full process
+          <Icon name="arrow-right" class="btn__arrow" />
+        </a>
+      </div>
+      <ApproachSteps steps={process.map((p) => ({ title: p.title, body: p.summary }))} />
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .svc-list {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .svc-row__link {
+    display: grid;
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    overflow: hidden;
+    transition:
+      border-color var(--dur) var(--ease-out),
+      box-shadow var(--dur) var(--ease-out);
+  }
+
+  .svc-row__link:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .svc-row__visual {
+    display: grid;
+    place-items: center;
+    min-height: 240px;
+    padding: var(--space-6);
+    background:
+      linear-gradient(to right, var(--border-subtle) 1px, transparent 1px) 0 0 / 24px 24px,
+      linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px) 0 0 / 24px 24px,
+      var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .svc-row__visual :global(.sv) {
+    transition: transform 600ms var(--ease-out);
+  }
+
+  .svc-row__link:hover .svc-row__visual :global(.sv) {
+    transform: translateY(-4px) scale(1.03);
+  }
+
+  .svc-row__body {
+    display: grid;
+    gap: var(--space-4);
+    align-content: center;
+    justify-items: start;
+    padding: var(--space-6);
+  }
+
+  .svc-row__n {
+    font-size: var(--text-xs);
+    color: var(--accent-text);
+  }
+
+  .svc-row__title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--text-2xl);
+    letter-spacing: var(--tracking-tight);
+    line-height: 1.1;
+  }
+
+  .svc-row__icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    transition:
+      background-color var(--dur),
+      color var(--dur),
+      border-color var(--dur);
+  }
+
+  .svc-row__link:hover .svc-row__icon {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .svc-row__summary {
+    color: var(--text-muted);
+    font-size: var(--text-md);
+    max-width: 48ch;
+  }
+
+  .svc-row__points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .svc-row__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--text-sm);
+    font-weight: 550;
+    color: var(--accent-text);
+  }
+
+  .svc-row__more :global(svg) {
+    transition: transform var(--dur) var(--ease-out);
+  }
+
+  .svc-row__link:hover .svc-row__more :global(svg) {
+    transform: translateX(3px);
+  }
+
+  .stack {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .head-btn {
+    justify-self: start;
+  }
+
+  @media (min-width: 900px) {
+    .svc-row__link {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    }
+
+    .svc-row:nth-child(even) .svc-row__visual {
+      order: 2;
+      border-left: 1px solid var(--border);
+    }
+
+    .svc-row:nth-child(odd) .svc-row__visual {
+      border-right: 1px solid var(--border);
+    }
+
+    .svc-row__visual {
+      border-bottom: 0;
+      min-height: 320px;
+    }
+
+    .svc-row__body {
+      padding: var(--space-7);
+    }
+
+    .head-btn {
+      justify-self: end;
+    }
+  }
+</style>

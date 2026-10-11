@@ -1,0 +1,381 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import DetailHero from '@/components/detail/DetailHero.astro';
+import FeatureGrid from '@/components/detail/FeatureGrid.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { process } from '@/data/process';
+
+const principles = [
+  { icon: 'eye', title: 'Visible progress', body: 'Regular demos and updates, so you always know what has been built and what is next.' },
+  { icon: 'message-square', title: 'Shared decisions', body: 'Trade-offs are explained clearly and decided together — not made silently.' },
+  { icon: 'refresh-cw', title: 'Room to adapt', body: 'Each stage informs the next. Plans are adjusted as we learn, without losing sight of the goal.' },
+];
+---
+
+<BaseLayout
+  title="Our Process"
+  description="Cloudocol's six-stage problem-solving process: Discover, Analyze, Design, Develop, Validate, and Deploy & Evolve."
+>
+  <DetailHero
+    crumbs={[{ label: 'Process' }]}
+    eyebrow="Our problem-solving process"
+    title="From first question to continuous improvement."
+    lead="Six stages that keep every project anchored to the business problem — with clear checkpoints, deliverables, and decisions at each step."
+    primary={{ label: 'Start a Project', href: '/contact' }}
+    secondary={{ label: 'Explore services', href: '/services' }}
+  >
+    <ol slot="visual" role="list" class="stages">
+      {
+        process.map((s) => (
+          <li>
+            <a href={`#${s.slug}`} class="stages__item">
+              <span class="stages__n mono">{s.n}</span>
+              <span class="stages__icon">
+                <Icon name={s.icon} size={18} />
+              </span>
+              <span class="stages__text">
+                <strong>{s.title}</strong>
+                <span>{s.summary}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </DetailHero>
+
+  <div class="container body">
+    <nav class="toc" aria-label="Process stages">
+      <ol role="list">
+        {
+          process.map((s) => (
+            <li>
+              <a href={`#${s.slug}`} data-toc={s.slug}>
+                <span class="mono">{s.n}</span>
+                {s.title}
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+
+    <div class="stage-list">
+      {
+        process.map((s) => (
+          <section id={s.slug} class="stage" aria-labelledby={`${s.slug}-title`} data-stage>
+            <header class="stage__head">
+              <span class="stage__n mono" aria-hidden="true">
+                {s.n}
+              </span>
+              <div>
+                <h2 id={`${s.slug}-title`} class="stage__title">
+                  <span class="sr-only">Stage {s.n}: </span>
+                  {s.title}
+                </h2>
+                <p class="stage__goal">{s.goal}</p>
+              </div>
+            </header>
+            <div class="stage__grid">
+              <div class="stage__col">
+                <h3>What happens</h3>
+                <ul role="list" class="stage__list">
+                  {s.activities.map((a) => (
+                    <li>{a}</li>
+                  ))}
+                </ul>
+              </div>
+              <div class="stage__col">
+                <h3>What you receive</h3>
+                <ul role="list" class="stage__list stage__list--check">
+                  {s.deliverables.map((d) => (
+                    <li>
+                      <Icon name="check" size={16} strokeWidth={2.2} />
+                      {d}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <p class="stage__you">
+              <Icon name="users" size={16} />
+              <span>
+                <strong>Your involvement:</strong> {s.involvement}
+              </span>
+            </p>
+          </section>
+        ))
+      }
+    </div>
+  </div>
+
+  <section class="section section--surface">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>Throughout every stage</p>
+        <h2 class="h2" data-reveal style="--reveal-i:1">How we keep projects on track.</h2>
+      </div>
+      <FeatureGrid items={principles} />
+    </div>
+  </section>
+
+  <CtaBand title="Ready to start with Discover?" />
+</BaseLayout>
+
+<script>
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-toc]'));
+  const stages = Array.from(document.querySelectorAll<HTMLElement>('[data-stage]'));
+  if (links.length && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          links.forEach((l) => l.classList.toggle('is-active', l.dataset.toc === e.target.id));
+        });
+      },
+      { rootMargin: '-40% 0px -55% 0px' },
+    );
+    stages.forEach((s) => io.observe(s));
+  }
+</script>
+
+<style>
+  .stages {
+    display: grid;
+    gap: 8px;
+    padding: var(--space-4);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border);
+    background:
+      radial-gradient(70% 60% at 100% 0%, var(--accent-soft), transparent 70%),
+      var(--surface);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .stages__item {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    align-items: center;
+    gap: var(--space-3);
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    transition:
+      border-color var(--dur-fast),
+      transform var(--dur) var(--ease-out);
+  }
+
+  .stages__item:hover {
+    border-color: var(--accent-line);
+    transform: translateX(4px);
+  }
+
+  .stages__n {
+    font-size: var(--text-xs);
+    color: var(--accent-text);
+  }
+
+  .stages__icon {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: var(--accent-soft);
+    color: var(--accent-text);
+  }
+
+  .stages li:first-child .stages__icon {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .stages__text {
+    display: grid;
+    font-size: var(--text-sm);
+    line-height: 1.35;
+  }
+
+  .stages__text span {
+    color: var(--text-muted);
+    font-size: var(--text-xs);
+  }
+
+  .body {
+    display: grid;
+    gap: var(--space-6);
+    padding-block: var(--section-y);
+  }
+
+  .toc {
+    display: none;
+  }
+
+  .stage-list {
+    display: grid;
+  }
+
+  .stage {
+    display: grid;
+    gap: var(--space-6);
+    padding-block: var(--space-8);
+    border-top: 1px solid var(--border);
+  }
+
+  .stage:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .stage__head {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-5);
+    align-items: start;
+  }
+
+  .stage__n {
+    font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    color: var(--accent);
+  }
+
+  .stage__title {
+    font-size: var(--text-2xl);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .stage__goal {
+    margin-top: var(--space-2);
+    font-size: var(--text-md);
+    color: var(--text-2);
+    max-width: 60ch;
+  }
+
+  .stage__grid {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .stage__col {
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+  }
+
+  .stage__col h3 {
+    margin-bottom: var(--space-4);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .stage__list {
+    display: grid;
+    gap: 10px;
+  }
+
+  .stage__list li {
+    display: flex;
+    gap: 10px;
+    color: var(--text-2);
+  }
+
+  .stage__list:not(.stage__list--check) li::before {
+    content: '';
+    flex: none;
+    width: 6px;
+    height: 6px;
+    margin-top: 0.6em;
+    border-radius: 2px;
+    background: var(--accent);
+  }
+
+  .stage__list--check :global(svg) {
+    flex: none;
+    margin-top: 4px;
+    color: var(--accent);
+  }
+
+  .stage__you {
+    display: flex;
+    gap: 10px;
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    border: 1px dashed var(--border-strong);
+    font-size: var(--text-sm);
+    color: var(--text-2);
+  }
+
+  .stage__you :global(svg) {
+    flex: none;
+    margin-top: 2px;
+    color: var(--accent-text);
+  }
+
+  .stage__you strong {
+    color: var(--text);
+  }
+
+  @media (min-width: 720px) {
+    .stage__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .body {
+      grid-template-columns: 200px 1fr;
+      gap: var(--space-9);
+    }
+
+    .toc {
+      display: block;
+      position: sticky;
+      top: calc(var(--header-h) + 2rem);
+      align-self: start;
+    }
+
+    .toc ol {
+      display: grid;
+      gap: 2px;
+      border-left: 1px solid var(--border);
+    }
+
+    .toc a {
+      display: flex;
+      gap: 10px;
+      margin-left: -1px;
+      padding: 8px 14px;
+      border-left: 2px solid transparent;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--text-muted);
+      transition:
+        color var(--dur-fast),
+        border-color var(--dur-fast);
+    }
+
+    .toc a:hover {
+      color: var(--text);
+    }
+
+    .toc a.is-active {
+      color: var(--text);
+      border-left-color: var(--accent);
+    }
+
+    .toc .mono {
+      font-size: var(--text-xs);
+      color: var(--accent-text);
+      padding-top: 2px;
+    }
+  }
+</style>

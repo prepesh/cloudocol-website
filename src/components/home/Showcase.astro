@@ -1,7 +1,8 @@
 ---
 import Icon from '@/components/ui/Icon.astro';
 import AppMockup from '@/components/mockups/AppMockup.astro';
-import { products } from '@/data/products';
+import { products, productDetails } from '@/data/products';
+import { inline } from '@/config/content-utils';
 ---
 
 <section id="solutions" class="section showcase" aria-labelledby="showcase-title">
@@ -55,8 +56,8 @@ import { products } from '@/data/products';
                   </li>
                 ))}
               </ul>
-              <a href={`/contact?service=saas`} class="btn btn--secondary btn--sm">
-                Plan a {p.label.toLowerCase()} platform
+              <a href={`/solutions/${productDetails[p.id].slug}`} class="btn btn--secondary btn--sm">
+                Explore {inline(p.label)}
                 <Icon name="arrow-right" class="btn__arrow" />
               </a>
             </div>
@@ -65,10 +66,16 @@ import { products } from '@/data/products';
         ))
       }
     </div>
+    <div class="showcase__foot">
     <p class="showcase__disclaimer">
       These interfaces are design concepts that show the kind of software we build. They are not launched Cloudocol products, and the
       names and figures shown are sample data.
     </p>
+    <a href="/solutions" class="btn btn--secondary">
+      View all solutions
+      <Icon name="arrow-right" class="btn__arrow" />
+    </a>
+    </div>
   </div>
 </section>
 
@@ -219,8 +226,16 @@ import { products } from '@/data/products';
     color: var(--accent);
   }
 
+  .showcase__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-top: var(--space-5);
+  }
+
   .showcase__disclaimer {
-    margin-top: var(--space-4);
     max-width: 80ch;
     font-size: var(--text-sm);
     color: var(--text-muted);

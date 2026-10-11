@@ -208,6 +208,11 @@ p {
   letter-spacing: var(--tracking-tight);
 }
 
+.h2--md {
+  font-size: var(--text-2xl);
+  line-height: 1.12;
+}
+
 .h3 {
   font-size: var(--text-xl);
   letter-spacing: var(--tracking-snug);

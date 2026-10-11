@@ -1,0 +1,161 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import DetailHero from '@/components/detail/DetailHero.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { industries } from '@/data/industries';
+---
+
+<BaseLayout
+  title="Industries"
+  description="How Cloudocol helps startups, real estate, retail, finance, manufacturing, logistics, education, healthcare, and professional services solve operational problems with software."
+>
+  <DetailHero
+    crumbs={[{ label: 'Industries' }]}
+    eyebrow="Industries & applications"
+    title="Different industries. The same need for clarity."
+    lead="We focus on the operational problems that slow businesses down — and the software that removes them."
+    primary={{ label: 'Discuss your challenge', href: '/contact' }}
+    secondary={{ label: 'Explore services', href: '/services' }}
+  />
+
+  <section class="section">
+    <div class="container">
+      <ul role="list" class="ind-grid">
+        {
+          industries.map((ind, i) => (
+            <li data-reveal style={`--reveal-i:${i % 3}`}>
+              <a href={`/industries/${ind.slug}`} class="ind">
+                <div class="ind__top">
+                  <span class="ind__icon">
+                    <Icon name={ind.icon} size={20} />
+                  </span>
+                  <Icon name="arrow-up-right" size={18} class="ind__arrow" />
+                </div>
+                <h2 class="ind__name">{ind.name}</h2>
+                <p class="ind__label mono">The problem</p>
+                <p class="ind__problem">{ind.problem}</p>
+                <p class="ind__label mono">How we help</p>
+                <ul role="list" class="ind__help">
+                  {ind.help.map((h) => (
+                    <li class="tag">{h}</li>
+                  ))}
+                </ul>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand title="Don't see your industry? The problems are often the same." />
+</BaseLayout>
+
+<style>
+  .ind-grid {
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+
+  .ind {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    height: 100%;
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    overflow: hidden;
+    transition:
+      border-color var(--dur) var(--ease-out),
+      box-shadow var(--dur) var(--ease-out),
+      transform var(--dur) var(--ease-out);
+  }
+
+  .ind::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 500ms var(--ease-out);
+  }
+
+  .ind:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  .ind:hover::before {
+    transform: scaleX(1);
+  }
+
+  .ind__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--space-3);
+  }
+
+  .ind__icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    color: var(--text-2);
+    transition:
+      background-color var(--dur),
+      color var(--dur);
+  }
+
+  .ind:hover .ind__icon {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+  }
+
+  .ind :global(.ind__arrow) {
+    color: var(--text-muted);
+    transition:
+      transform var(--dur) var(--ease-out),
+      color var(--dur);
+  }
+
+  .ind:hover :global(.ind__arrow) {
+    color: var(--accent);
+    transform: translate(2px, -2px);
+  }
+
+  .ind__name {
+    font-size: var(--text-xl);
+    letter-spacing: -0.025em;
+    margin-bottom: var(--space-3);
+  }
+
+  .ind__label {
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .ind__problem {
+    margin-bottom: var(--space-4);
+  }
+
+  .ind__help {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+</style>

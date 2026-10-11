@@ -1,0 +1,108 @@
+---
+interface Props {
+  steps: { title: string; body: string }[];
+}
+const { steps } = Astro.props;
+---
+
+<ol role="list" class="as" style={`--n:${steps.length}`}>
+  {
+    steps.map((s, i) => (
+      <li class="as__step" data-reveal style={`--reveal-i:${i}`}>
+        <span class="as__node mono" aria-hidden="true">
+          {String(i + 1).padStart(2, '0')}
+        </span>
+        <h3 class="as__title">{s.title}</h3>
+        <p class="as__body">{s.body}</p>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .as {
+    position: relative;
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .as__step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    column-gap: var(--space-4);
+    row-gap: 6px;
+  }
+
+  .as__step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 21px;
+    top: 52px;
+    bottom: calc(var(--space-6) * -1 + 8px);
+    width: 2px;
+    border-radius: 2px;
+    background: linear-gradient(var(--accent), var(--border));
+  }
+
+  .as__node {
+    grid-row: span 2;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--accent-line);
+    background: var(--bg-elevated);
+    font-size: var(--text-sm);
+    color: var(--accent-text);
+    box-shadow: 0 0 0 5px var(--accent-soft);
+  }
+
+  .as__step:first-child .as__node {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .as__title {
+    font-size: var(--text-md);
+    padding-top: 9px;
+  }
+
+  .as__body {
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+  }
+
+  @media (min-width: 900px) {
+    .as {
+      grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+      gap: var(--space-5);
+    }
+
+    .as__step {
+      grid-template-columns: 1fr;
+      row-gap: var(--space-3);
+    }
+
+    .as__node {
+      grid-row: auto;
+      margin-bottom: var(--space-2);
+    }
+
+    .as__title {
+      padding-top: 0;
+    }
+
+    .as__step:not(:last-child)::after {
+      left: 60px;
+      right: calc(var(--space-5) * -1 + 8px);
+      top: 21px;
+      bottom: auto;
+      width: auto;
+      height: 2px;
+      background: linear-gradient(to right, var(--accent), var(--border));
+    }
+  }
+</style>

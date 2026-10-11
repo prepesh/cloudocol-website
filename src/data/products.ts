@@ -192,3 +192,162 @@ export const products: ProductConcept[] = [
     },
   },
 ];
+
+/* ---- Detail page content ------------------------------------------------ */
+
+export interface ProductDetail {
+  slug: string;
+  tagline: string;
+  overview: string[];
+  problems: string[];
+  modules: { title: string; body: string; icon: string }[];
+  integrations: string[];
+  /** Industry slugs (see industries.ts). */
+  industries: string[];
+  /** Service ids (see services.ts). */
+  services: string[];
+  faqs: { q: string; a: string }[];
+}
+
+const shared = {
+  build: {
+    q: 'Is this an off-the-shelf product?',
+    a: 'No. This page describes a category of software we design and build. Each platform is tailored to the client’s processes; the interface shown is an illustrative concept with sample data.',
+  },
+  existing: {
+    q: 'Can you extend the tools we already use instead?',
+    a: 'Often, yes. Sometimes the best answer is integrating or extending an existing system rather than building a new one — we will recommend what fits.',
+  },
+};
+
+export const productDetails: Record<string, ProductDetail> = {
+  business: {
+    slug: 'business-management',
+    tagline: 'One operational view of projects, people, approvals, and performance.',
+    overview: [
+      'As organisations grow, the information leaders need is spread across project tools, spreadsheets, finance systems, and inboxes. Decisions wait on reports that take days to assemble.',
+      'A tailored business management platform brings that information together — with role-based dashboards, structured approvals, and a clear audit trail — so teams spend less time chasing updates and more time acting on them.',
+    ],
+    problems: ['Status updates gathered manually every week', 'Approvals lost in email threads', 'No single source of truth for projects and resources', 'Reports that are out of date by the time they are read'],
+    modules: [
+      { title: 'Role-based dashboards', body: 'Each role sees the metrics and tasks that matter to them.', icon: 'layout-dashboard' },
+      { title: 'Projects & tasks', body: 'Plan, assign, and track work with clear ownership and deadlines.', icon: 'list-checks' },
+      { title: 'Approvals & audit trail', body: 'Structured approval flows with a complete history of decisions.', icon: 'shield-check' },
+      { title: 'Teams & resources', body: 'Visibility into capacity, utilisation, and allocation.', icon: 'users' },
+      { title: 'Reporting', body: 'Live, exportable reports built on consistent data.', icon: 'chart-column' },
+      { title: 'Notifications', body: 'Timely alerts by email or in-app so nothing stalls.', icon: 'bell' },
+    ],
+    integrations: ['Accounting software', 'Calendar & email', 'HR systems', 'File storage', 'Single sign-on'],
+    industries: ['professional-services', 'manufacturing', 'startups-saas'],
+    services: ['custom', 'saas', 'ux'],
+    faqs: [shared.build, { q: 'Can dashboards be customised per team?', a: 'Yes. Role-based dashboards are designed with each team so they show what that team actually needs.' }, shared.existing],
+  },
+  property: {
+    slug: 'property-management',
+    tagline: 'Portfolios, leases, rent, and maintenance — finally in one place.',
+    overview: [
+      'Property teams juggle units, tenants, leases, payments, and maintenance requests — often across spreadsheets, email, and phone calls. Small gaps quickly become missed renewals, late payments, and frustrated tenants.',
+      'A property management platform centralises the portfolio, automates routine follow-ups, and gives tenants a simple portal for payments and requests.',
+    ],
+    problems: ['Lease renewals tracked in spreadsheets', 'Rent collection and reminders handled manually', 'Maintenance requests arriving by phone and email', 'Limited visibility into occupancy and arrears'],
+    modules: [
+      { title: 'Portfolio & units', body: 'Properties, units, and occupancy at a glance.', icon: 'building-2' },
+      { title: 'Leases & renewals', body: 'Lease terms, key dates, and automated renewal reminders.', icon: 'file-text' },
+      { title: 'Rent & payments', body: 'Invoices, online payments, reminders, and arrears tracking.', icon: 'wallet' },
+      { title: 'Maintenance workflows', body: 'Requests, assignment to vendors, and status updates.', icon: 'wrench' },
+      { title: 'Tenant portal', body: 'Self-service payments, documents, and request tracking.', icon: 'users' },
+      { title: 'Owner reporting', body: 'Clear statements and performance reports for owners.', icon: 'chart-column' },
+    ],
+    integrations: ['Payment gateways', 'Accounting software', 'Email & SMS', 'Document e-signature', 'Listing platforms'],
+    industries: ['real-estate', 'professional-services'],
+    services: ['saas', 'ux', 'integration'],
+    faqs: [shared.build, { q: 'Can tenants pay online?', a: 'Yes — online payments through a payment gateway are a common part of these platforms, subject to the providers available in your region.' }, shared.existing],
+  },
+  crm: {
+    slug: 'crm',
+    tagline: 'A CRM shaped around how your team actually sells and serves customers.',
+    overview: [
+      'Generic CRMs often force teams to adapt their sales process to the tool. The result is incomplete data, low adoption, and forecasts nobody trusts.',
+      'A tailored CRM models your real pipeline, automates follow-ups, and connects to the systems where customer information already lives — so the data stays complete and useful.',
+    ],
+    problems: ['Leads slip through without follow-up', 'Pipeline data is incomplete or out of date', 'Hand-offs between sales and delivery lose context', 'Forecasting relies on guesswork'],
+    modules: [
+      { title: 'Lead capture', body: 'Collect leads from forms, email, and campaigns automatically.', icon: 'inbox' },
+      { title: 'Custom pipelines', body: 'Stages and fields that match your sales motion.', icon: 'git-branch' },
+      { title: 'Automated follow-ups', body: 'Reminders, sequences, and tasks so no lead goes cold.', icon: 'bell' },
+      { title: 'Accounts & contacts', body: 'A complete history of every customer relationship.', icon: 'users' },
+      { title: 'Forecasting', body: 'Revenue forecasts based on real pipeline data.', icon: 'trending-up' },
+      { title: 'Hand-off to delivery', body: 'Smooth transitions from closed deal to onboarding.', icon: 'arrow-right-left' },
+    ],
+    integrations: ['Email & calendar', 'Website forms', 'Accounting & invoicing', 'Marketing tools', 'Telephony'],
+    industries: ['startups-saas', 'professional-services', 'finance'],
+    services: ['custom', 'integration', 'ai'],
+    faqs: [shared.build, { q: 'Can you migrate data from our current CRM?', a: 'Yes. Data migration is planned and validated as part of the project.' }, shared.existing],
+  },
+  accounting: {
+    slug: 'accounting',
+    tagline: 'Cleaner books, faster closes, and far less manual entry.',
+    overview: [
+      'Finance teams lose hours to re-keying invoices, matching transactions, and assembling reports from multiple sources — work that is slow, error-prone, and hard to audit.',
+      'Accounting-focused software automates invoicing, reconciliation, and reporting, and connects to the systems that generate financial data so the books stay accurate with less effort.',
+    ],
+    problems: ['Invoices and receipts entered by hand', 'Bank reconciliation takes days', 'Month-end reports assembled from spreadsheets', 'Limited visibility into cash flow and receivables'],
+    modules: [
+      { title: 'Invoicing', body: 'Create, send, and track invoices with automatic reminders.', icon: 'file-text' },
+      { title: 'Expense capture', body: 'Capture receipts and bills, with AI-assisted data extraction.', icon: 'scan-line' },
+      { title: 'Bank reconciliation', body: 'Match transactions automatically and flag exceptions.', icon: 'landmark' },
+      { title: 'Receivables & payables', body: 'Track what is owed and due, with ageing reports.', icon: 'wallet' },
+      { title: 'Financial reporting', body: 'Live P&L, cash-flow, and custom management reports.', icon: 'chart-column' },
+      { title: 'Audit trail', body: 'A complete record of changes and approvals.', icon: 'shield-check' },
+    ],
+    integrations: ['Banking feeds', 'Payment gateways', 'Existing accounting packages', 'Payroll', 'E-commerce platforms'],
+    industries: ['finance', 'retail-ecommerce', 'professional-services'],
+    services: ['custom', 'ai', 'integration'],
+    faqs: [shared.build, { q: 'Will this replace our accounting package?', a: 'Not necessarily. Many projects automate around an existing accounting package rather than replacing it.' }, shared.existing],
+  },
+  inventory: {
+    slug: 'inventory',
+    tagline: 'Stock levels you can trust, across every location and channel.',
+    overview: [
+      'When stock is tracked in several places — a storefront, marketplaces, a warehouse spreadsheet — numbers drift. The result is overselling, stock-outs, and money tied up in the wrong products.',
+      'Inventory software keeps a single, real-time view of stock across locations and channels, automates purchasing, and highlights problems before they reach customers.',
+    ],
+    problems: ['Overselling across sales channels', 'Stock counts that never match the system', 'Reordering based on instinct rather than data', 'No visibility across warehouses or stores'],
+    modules: [
+      { title: 'Multi-location stock', body: 'Real-time stock levels across warehouses and stores.', icon: 'warehouse' },
+      { title: 'Channel sync', body: 'Keep storefronts and marketplaces aligned automatically.', icon: 'refresh-cw' },
+      { title: 'Purchase orders', body: 'Create, approve, and receive purchase orders.', icon: 'clipboard-list' },
+      { title: 'Low-stock alerts', body: 'Reorder suggestions based on sales velocity.', icon: 'bell' },
+      { title: 'Transfers & adjustments', body: 'Move stock between locations with a full history.', icon: 'arrow-right-left' },
+      { title: 'Inventory reporting', body: 'Turnover, valuation, and fill-rate reports.', icon: 'chart-column' },
+    ],
+    integrations: ['E-commerce platforms', 'Marketplaces', 'Accounting software', 'Shipping carriers', 'Barcode scanners'],
+    industries: ['retail-ecommerce', 'manufacturing', 'logistics'],
+    services: ['integration', 'custom', 'transform'],
+    faqs: [shared.build, { q: 'Can it work with barcode scanners?', a: 'Yes. Barcode and mobile scanning workflows are common in inventory projects.' }, shared.existing],
+  },
+  workflow: {
+    slug: 'workflow-automation',
+    tagline: 'Repetitive work, handled automatically — and visibly.',
+    overview: [
+      'Every organisation has repetitive work: routing requests, chasing approvals, moving data between tools, sending the same notifications. Done by hand, it is slow and easy to get wrong.',
+      'Workflow automation handles that work reliably in the background, with clear rules, run history, and alerts — so people can focus on exceptions and decisions.',
+    ],
+    problems: ['Requests routed manually by email', 'Approvals stall without reminders', 'Data copied between tools by hand', 'No record of what happened or why'],
+    modules: [
+      { title: 'Workflow rules', body: 'Clear, configurable rules for routing and actions.', icon: 'workflow' },
+      { title: 'Triggers', body: 'Start workflows from forms, emails, uploads, schedules, or events.', icon: 'zap' },
+      { title: 'Approvals', body: 'Multi-step approvals with reminders and escalations.', icon: 'circle-check' },
+      { title: 'AI steps', body: 'Classify, extract, and summarise content inside a workflow.', icon: 'sparkles' },
+      { title: 'Integrations & webhooks', body: 'Connect to the tools your team already uses.', icon: 'plug' },
+      { title: 'Run history & alerts', body: 'Every run is logged; failures alert the right person.', icon: 'history' },
+    ],
+    integrations: ['Email & chat', 'Forms', 'Document storage', 'CRMs & ERPs', 'Webhooks & APIs'],
+    industries: ['professional-services', 'healthcare', 'education'],
+    services: ['ai', 'integration', 'transform'],
+    faqs: [shared.build, { q: 'What happens when an automated step fails?', a: 'Failures are logged, retried where safe, and escalated to a person — nothing fails silently.' }, shared.existing],
+  },
+};
+
+export const productBySlug = (slug: string) => products.find((p) => productDetails[p.id].slug === slug);
+export const productById = (id: string) => products.find((p) => p.id === id);

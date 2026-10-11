@@ -1,0 +1,131 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+
+interface Props {
+  items: { title: string; body: string; icon?: string }[];
+  /** Show 01, 02… markers instead of icons. */
+  numbered?: boolean;
+  columns?: 2 | 3;
+}
+
+const { items, numbered = false, columns = 3 } = Astro.props;
+---
+
+<ul role="list" class:list={['fg', `fg--${columns}`]}>
+  {
+    items.map((item, i) => (
+      <li class="fg__item" data-reveal style={`--reveal-i:${i % columns}`}>
+        {item.icon && !numbered ? (
+          <span class="fg__icon">
+            <Icon name={item.icon} size={20} />
+          </span>
+        ) : (
+          <span class="fg__n mono">{String(i + 1).padStart(2, '0')}</span>
+        )}
+        <h3 class="fg__title">{item.title}</h3>
+        <p class="fg__body">{item.body}</p>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .fg {
+    display: grid;
+    gap: 1px;
+    grid-template-columns: 1fr;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    background: var(--border);
+  }
+
+  .fg__item {
+    position: relative;
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+    padding: var(--space-6);
+    background: var(--bg-elevated);
+    transition: background-color var(--dur) var(--ease-out);
+  }
+
+  .fg__item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 500ms var(--ease-out);
+  }
+
+  .fg__item:hover::before {
+    transform: scaleX(1);
+  }
+
+  .fg__icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    margin-bottom: var(--space-2);
+    border-radius: var(--radius-md);
+    background: var(--accent-soft);
+    color: var(--accent-text);
+  }
+
+  .fg__n {
+    margin-bottom: var(--space-2);
+    font-size: var(--text-xs);
+    color: var(--accent-text);
+  }
+
+  .fg__title {
+    font-size: var(--text-md);
+    letter-spacing: -0.02em;
+  }
+
+  .fg__body {
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+  }
+
+  @media (min-width: 720px) {
+    .fg {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1080px) {
+    .fg--3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* Fill the empty cell left by an odd item count in two-column layouts. */
+  @media (min-width: 720px) and (max-width: 1079px) {
+    .fg--3 .fg__item:last-child:nth-child(odd) {
+      grid-column: span 2;
+    }
+  }
+
+  @media (min-width: 720px) {
+    .fg--2 .fg__item:last-child:nth-child(odd) {
+      grid-column: span 2;
+    }
+  }
+
+  @media (min-width: 1080px) {
+    .fg--3 .fg__item:last-child:nth-child(3n + 1) {
+      grid-column: span 3;
+    }
+
+    .fg--3 .fg__item:last-child:nth-child(3n + 2) {
+      grid-column: span 2;
+    }
+  }
+</style>

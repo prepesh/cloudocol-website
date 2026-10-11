@@ -59,7 +59,7 @@ const principles = [
           {
             services.map((s) => (
               <li>
-                <a href={`/#service-${s.id}`}>
+                <a href={`/services/${s.slug}`}>
                   <Icon name={s.icon} size={16} />
                   {s.title}
                 </a>
@@ -98,7 +98,7 @@ const principles = [
       <div>
         <p class="eyebrow" data-reveal>How we work</p>
         <h2 class="h2" data-reveal style="--reveal-i:1">Six stages from first question to continuous improvement.</h2>
-        <a href="/#process" class="btn btn--secondary about-split__btn" data-reveal style="--reveal-i:2">
+        <a href="/process" class="btn btn--secondary about-split__btn" data-reveal style="--reveal-i:2">
           See the full process
           <Icon name="arrow-right" class="btn__arrow" />
         </a>

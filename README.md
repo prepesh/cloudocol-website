@@ -45,11 +45,26 @@ src/
   layouts/       BaseLayout (SEO, theme bootstrap) · LegalLayout
   components/    Header, Footer, ThemeToggle, ContactForm, WorkCard, CtaBand, PageHeader
     home/        Hero, Positioning, Services, Showcase, Process, WhyCloudocol, Industries, FeaturedWork, Conversion
-    mockups/     AppMockup (data-driven, theme-aware dashboard) · WorkVisual
+    detail/      DetailHero, Breadcrumbs, FeatureGrid, ApproachSteps, ChecklistCard, LinkCard, FaqList, PagerNav
+    mockups/     AppMockup (data-driven, theme-aware dashboard) · ServiceVisual · WorkVisual
     ui/          Icon (Lucide, inlined at build time) · Logo
   scripts/       theme.ts · nav.ts · reveal.ts · form.ts
-  pages/         /, /about, /contact, /insights, /insights/[slug], /work, /work/[slug], /privacy, /terms, 404
+  pages/         /, /services, /services/[slug], /solutions, /solutions/[slug], /industries, /industries/[slug],
+                 /process, /about, /contact, /insights, /insights/[slug], /work, /work/[slug], /privacy, /terms, 404
 ```
+
+## Detail pages
+
+Every section on the home page has its own page, generated from the data files:
+
+| Section | Index | Detail pages | Content source |
+| --- | --- | --- | --- |
+| Services | `/services` | `/services/<slug>` (6) | `src/data/services.ts` |
+| Solutions | `/solutions` | `/solutions/<slug>` (6) | `src/data/products.ts` (`productDetails`) |
+| Industries | `/industries` | `/industries/<slug>` (9) | `src/data/industries.ts` |
+| Process | `/process` | one page, six stages | `src/data/process.ts` |
+
+Each detail page has the same structure: a breadcrumb header, overview, capabilities, approach, related pages, FAQ (with FAQPage JSON-LD), previous/next navigation and a call to action. To add or edit a page, edit the data file; the page, navigation, footer and sitemap update automatically.
 
 ## Design system
 
