@@ -56,9 +56,9 @@
   /* ---- Accent --------------------------------------------------------- */
   /* Original brand orange: highlights, illustrations, indicators, focus rings, large display text. */
   --accent: var(--brand-orange);
-  /* Fills that carry text (primary buttons, numbered badges). White text: 5.5:1 light, 4.8:1 dark. */
-  --accent-strong: light-dark(#a94e19, #b8561c);
-  --accent-strong-hover: light-dark(#8f4114, #a94e19);
+  /* Supporting shade for text-bearing orange fills (numbered badges) and hover. White text: 4.76:1. */
+  --accent-strong: #b9561f;
+  --accent-strong-hover: #a94e19;
   /* Orange for small text. Light: 5.2:1 on bg, 5.5:1 on white. Dark: 7.0:1 on bg, 6.0:1 on elevated. */
   --accent-text: light-dark(#a94e19, #e78a53);
   /* Orange text on tinted (accent-soft / peach) chips. Light: 5.7:1. */
@@ -68,6 +68,24 @@
   --accent-soft: light-dark(rgb(205 101 37 / 0.08), rgb(205 101 37 / 0.14));
   --accent-line: light-dark(rgb(205 101 37 / 0.35), rgb(205 101 37 / 0.45));
   --accent-glow: rgb(205 101 37 / 0.22);
+
+  /* ---- Buttons ------------------------------------------------------- */
+  --btn-primary-bg: var(--brand-orange);
+  --btn-primary-hover: #b9561f;
+  --btn-primary-text: #ffffff;
+  --btn-secondary-bg: light-dark(#ffffff, transparent);
+  --btn-secondary-text: light-dark(#cd6525, #e78a53);
+  --btn-secondary-border: light-dark(#cd6525, #4a4643);
+  --btn-secondary-hover-bg: light-dark(#fdf3ec, rgb(231 138 83 / 0.1));
+  --btn-secondary-hover-border: light-dark(#b9561f, #e78a53);
+  --btn-secondary-hover-text: light-dark(#b9561f, #f0a072);
+  --btn-disabled-bg: light-dark(#ebe6e1, #2c2c2c);
+  --btn-disabled-text: light-dark(#8f8882, #77726d);
+  /* Warm-orange focus ring: 3.6:1 on the light background, 6.0:1+ on dark surfaces. */
+  --focus-ring: light-dark(#cd6525, #e78a53);
+  --btn-font-size: 1.1875rem;
+  --radius-btn: 10px;
+  --dur-btn: 200ms;
 
   /* ---- Status --------------------------------------------------------- */
   --success: light-dark(#2a7247, #5fbf86);

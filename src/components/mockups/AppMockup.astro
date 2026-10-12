@@ -319,10 +319,12 @@ const gradientId = `grad-${app.name.toLowerCase().replace(/\W+/g, '-')}-${Math.r
     font-weight: 500;
   }
 
+  /* Illustrative button: tinted chip so tiny mockup text stays legible. */
   .mock__btn {
-    background: var(--accent-strong);
-    border-color: transparent;
-    color: var(--on-accent);
+    background: var(--accent-soft);
+    border-color: var(--accent-line);
+    color: var(--accent-text-on-soft);
+    font-weight: 600;
   }
 
   .mock__kpis {

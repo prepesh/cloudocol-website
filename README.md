@@ -82,15 +82,31 @@ All colours live in `src/styles/tokens.css` as tokens declared once with CSS `li
 | Form field outlines | `#958D86` | `#7A746F` | `--field-border` |
 | Brand orange: highlights, icons, indicators, focus rings, large display text | `#CD6525` | `#CD6525` | `--accent` |
 | Small orange text | `#A94E19` | `#E78A53` | `--accent-text` |
-| Primary buttons and text-bearing orange fills (white text) | `#A94E19` | `#B8561C` | `--accent-strong` |
+| Numbered badges and other text-bearing orange fills (white text) | `#B9561F` | `#B9561F` | `--accent-strong` |
 
 ### Contrast (WCAG 2.2)
 
 - Body and secondary text pass AA in both themes: secondary text is 6.3:1 on the light background, 5.3:1 on peach, and 7.4:1 or more on dark surfaces.
 - `#CD6525` is never used for small text on light surfaces (3.6–3.8:1). Small orange text uses `#A94E19` (5.2:1 on the page background), or `#9C4816` on peach and tinted chips (5.0–5.7:1).
-- White on `#CD6525` measures 3.83:1, below AA for button-size text. So dark-mode buttons use `#B8561C` (4.79:1, hover `#A94E19` 5.54:1), and light-mode buttons use `#A94E19` (5.54:1, hover `#8F4114` 7.16:1). White icons on `#CD6525` pass the 3:1 graphics minimum.
 - Field outlines and focus rings meet the 3:1 non-text minimum in both themes.
 - An axe-core run over every page in both themes reports 0 contrast or structure issues.
+
+### Buttons
+
+One button system in both themes (`.btn`, tokens under "Buttons" in `tokens.css`):
+
+| State | Light | Dark |
+| --- | --- | --- |
+| Primary | `#CD6525` fill, white text | `#CD6525` fill, white text |
+| Primary hover / pressed | `#B9561F` fill, white text | `#B9561F` fill, white text |
+| Secondary | White fill, `#CD6525` border and text | Transparent, graphite `#4A4643` border, `#E78A53` text |
+| Secondary hover | `#FDF3EC` tint, `#B9561F` border and text | Faint orange tint, `#E78A53` border |
+| Focus | 2px `#CD6525` outline, 3px offset | 2px `#E78A53` outline, 3px offset |
+| Disabled | `#EBE6E1` fill, `#8F8882` text, no hover | `#2C2C2C` fill, `#77726D` text, no hover |
+
+All buttons share a 10px radius, 19px bold labels, 1.5px borders and 200ms transitions. Sizes are small (42px), default (48px) and large (56px).
+
+**Why 19px bold:** white on `#CD6525` is 3.83:1 and `#CD6525` text on white is 3.83:1. WCAG AA requires 4.5:1 for normal text but 3:1 for large text (at least 18.66px bold). Setting every label at large-text size keeps the exact brand orange and still passes AA. On peach section bands, secondary text and focus rings shift to `#B9561F` (3.8:1) for margin. Hover (4.76:1) and the dark secondary text (6.0–7.0:1) pass at any size.
 
 Type is Geist and Geist Mono, self-hosted via Fontsource, with the Latin subset preloaded.
 

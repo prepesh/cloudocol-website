@@ -114,7 +114,7 @@ p {
 
 /* ---- Focus ------------------------------------------------------------ */
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
   border-radius: var(--radius-xs);
 }
@@ -174,6 +174,9 @@ p {
 .section--surface,
 .on-tint {
   --accent-text: light-dark(#9c4816, #e78a53);
+  /* On peach, deepen orange button text and focus rings for margin above 3:1. */
+  --btn-secondary-text: light-dark(#b9561f, #e78a53);
+  --focus-ring: light-dark(#b9561f, #e78a53);
 }
 
 .rule-top {
@@ -256,74 +259,94 @@ p {
 }
 
 /* ---- Buttons ---------------------------------------------------------- */
+/*
+ * One button system for the whole site. Labels are set at WCAG "large text"
+ * size (19px bold), so brand orange #CD6525 with white text (3.83:1) and
+ * orange secondary text meet AA. Hover #B9561F with white is 4.76:1.
+ */
 .btn {
-  --btn-h: 46px;
+  --btn-h: 48px;
+  --btn-px: 1.25rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-2);
+  gap: 0.5rem;
   min-height: var(--btn-h);
-  padding: 0 1.25rem;
-  border-radius: var(--radius-pill);
-  font-size: 0.9375rem;
-  font-weight: 550;
-  letter-spacing: -0.005em;
+  padding: 0 var(--btn-px);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-btn);
+  font-family: var(--font-sans);
+  font-size: var(--btn-font-size);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.012em;
   white-space: nowrap;
-  border: 1px solid transparent;
+  text-decoration: none;
+  cursor: pointer;
   transition:
-    background-color var(--dur) var(--ease-out),
-    border-color var(--dur) var(--ease-out),
-    color var(--dur) var(--ease-out),
-    transform var(--dur) var(--ease-out),
-    box-shadow var(--dur) var(--ease-out);
+    background-color var(--dur-btn) var(--ease-out),
+    border-color var(--dur-btn) var(--ease-out),
+    color var(--dur-btn) var(--ease-out),
+    box-shadow var(--dur-btn) var(--ease-out),
+    transform var(--dur-btn) var(--ease-out);
 }
 
 .btn svg {
   width: 18px;
   height: 18px;
   flex: none;
-  transition: transform var(--dur) var(--ease-out);
+  stroke-width: 2.25;
+  transition: transform var(--dur-btn) var(--ease-out);
 }
 
-.btn:hover .btn__arrow {
+.btn:not(:disabled, [aria-disabled='true']):hover .btn__arrow {
   transform: translateX(3px);
 }
 
-.btn:active {
+.btn:not(:disabled, [aria-disabled='true']):active {
   transform: translateY(1px);
 }
 
+.btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+  border-radius: var(--radius-btn);
+}
+
 .btn--sm {
-  --btn-h: 38px;
-  padding: 0 1rem;
-  font-size: var(--text-sm);
+  --btn-h: 42px;
+  --btn-px: 1rem;
 }
 
 .btn--lg {
-  --btn-h: 54px;
-  padding: 0 1.6rem;
-  font-size: 1rem;
+  --btn-h: 56px;
+  --btn-px: 1.5rem;
 }
 
+/* Primary: brand orange, white label. */
 .btn--primary {
-  background: var(--accent-strong);
-  color: var(--on-accent);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 1px 2px var(--shadow-color);
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  box-shadow: 0 1px 2px var(--shadow-color);
 }
 
-.btn--primary:hover {
-  background: var(--accent-strong-hover);
+.btn--primary:not(:disabled, [aria-disabled='true']):hover,
+.btn--primary:not(:disabled, [aria-disabled='true']):active {
+  background: var(--btn-primary-hover);
 }
 
+/* Secondary: light = white with orange border and text; dark = transparent, graphite border, warm-orange text. */
 .btn--secondary {
-  background: var(--bg-elevated);
-  color: var(--text);
-  border-color: var(--border-strong);
+  background: var(--btn-secondary-bg);
+  color: var(--btn-secondary-text);
+  border-color: var(--btn-secondary-border);
 }
 
-.btn--secondary:hover {
-  border-color: var(--text-muted);
-  background: var(--fill);
+.btn--secondary:not(:disabled, [aria-disabled='true']):hover,
+.btn--secondary:not(:disabled, [aria-disabled='true']):active {
+  background: var(--btn-secondary-hover-bg);
+  border-color: var(--btn-secondary-hover-border);
+  color: var(--btn-secondary-hover-text);
 }
 
 .btn--ghost {
@@ -331,13 +354,17 @@ p {
   padding-inline: 0.75rem;
 }
 
-.btn--ghost:hover {
-  background: var(--surface-2);
+.btn--ghost:not(:disabled, [aria-disabled='true']):hover {
+  background: var(--fill);
 }
 
-.btn[disabled],
+/* Disabled: neutral fill and text, no shadow, no hover response. */
+.btn:disabled,
 .btn[aria-disabled='true'] {
-  opacity: 0.6;
+  background: var(--btn-disabled-bg);
+  color: var(--btn-disabled-text);
+  border-color: var(--btn-disabled-bg);
+  box-shadow: none;
   cursor: not-allowed;
 }
 

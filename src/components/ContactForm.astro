@@ -352,6 +352,14 @@ const endpoint = site.formEndpoint || '';
     }
   }
 
+  /* While sending, the button stays orange and shows progress rather than looking disabled. */
+  .form[aria-busy='true'] .form__submit:disabled {
+    background: var(--btn-primary-hover);
+    border-color: var(--btn-primary-hover);
+    color: var(--btn-primary-text);
+    cursor: progress;
+  }
+
   .form[aria-busy='true'] .form__spinner {
     display: inline-block;
   }
