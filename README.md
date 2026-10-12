@@ -80,14 +80,17 @@ All colours live in `src/styles/tokens.css` as tokens declared once with CSS `li
 | Secondary text | `#615B56` | `#B7B2AE` | `--text-muted` |
 | Borders | `#E5E0DB` | `#343434` | `--border` |
 | Form field outlines | `#958D86` | `#7A746F` | `--field-border` |
-| Brand orange: highlights, icons, indicators, focus rings, large display text | `#CD6525` | `#CD6525` | `--accent` |
-| Small orange text | `#A94E19` | `#E78A53` | `--accent-text` |
-| Numbered badges and other text-bearing orange fills (white text) | `#B9561F` | `#B9561F` | `--accent-strong` |
+| Primary orange: buttons, fills, illustrations, indicators, chart lines | `#FF914D` | `#FF914D` | `--accent` |
+| Large orange headlines and icons | `#CD611D` | `#FF914D` | `--accent-display` |
+| Small orange text | `#A14C17` | `#FF914D` | `--accent-text` |
+| Text and icons on orange fills | `#171717` | `#171717` | `--on-accent` |
 
 ### Contrast (WCAG 2.2)
 
 - Body and secondary text pass AA in both themes: secondary text is 6.3:1 on the light background, 5.3:1 on peach, and 7.4:1 or more on dark surfaces.
-- `#CD6525` is never used for small text on light surfaces (3.6–3.8:1). Small orange text uses `#A94E19` (5.2:1 on the page background), or `#9C4816` on peach and tinted chips (5.0–5.7:1).
+- `#FF914D` is light, so white on it is only 2.2:1. Anything placed on an orange fill (button labels, badge numbers, icons) uses near-black `#171717`, which is 8.0:1.
+- In light mode `#FF914D` is never used for text (2.1:1 on the page background). Small orange text uses `#A14C17` (5.6:1), or `#984716` on peach and tinted chips (5.2–6.0:1). Large headlines, icons and focus rings use `#CD611D` (3.7:1 on the page, 3.1:1 on peach; large text and UI need 3:1).
+- In dark mode `#FF914D` is used directly as text: 8.0:1 on the page background and 7.0:1 on elevated surfaces.
 - Field outlines and focus rings meet the 3:1 non-text minimum in both themes.
 - An axe-core run over every page in both themes reports 0 contrast or structure issues.
 
@@ -97,16 +100,14 @@ One button system in both themes (`.btn`, tokens under "Buttons" in `tokens.css`
 
 | State | Light | Dark |
 | --- | --- | --- |
-| Primary | `#B9561F` fill, white text (4.76:1) | `#B9561F` fill, white text (4.76:1) |
-| Primary hover / pressed | `#A94E19` fill, white text (5.54:1) | same |
-| Secondary | White fill, `#CD6525` border, `#A94E19` text (5.54:1) | Transparent, graphite `#4A4643` border, `#E78A53` text (7.0:1) |
-| Secondary hover | `#FDF3EC` tint, `#8F4114` text (6.6:1) | Faint orange tint, `#E78A53` border |
-| Focus | 2px `#CD6525` outline, 3px offset | 2px `#E78A53` outline, 3px offset |
+| Primary | `#FF914D` fill, `#171717` text (8.0:1) | same |
+| Primary hover / pressed | `#FF7B29` fill, `#171717` text (6.9:1) | same |
+| Secondary | White fill, `#FF914D` border, `#A14C17` text (5.9:1) | Transparent, graphite `#4A4643` border, `#FF914D` text (8.0:1) |
+| Secondary hover | `#FFF4ED` tint, `#CD611D` border, `#984716` text | Faint orange tint, `#FF914D` border, `#FFA66E` text |
+| Focus | 2px `#CD611D` outline, 3px offset | 2px `#FF914D` outline, 3px offset |
 | Disabled | `#EBE6E1` fill, `#8F8882` text, no hover | `#2C2C2C` fill, `#77726D` text, no hover |
 
 All buttons share a 10px radius, semibold labels, 1.5px borders and 200ms transitions. Sizes: small 38px / 14px, default 44px / 15px, large 50px / 16px.
-
-The fill is `#B9561F` rather than `#CD6525` because white on `#CD6525` is only 3.83:1, below AA for normal-size text. `#CD6525` stays the brand orange for highlights, icons, indicators, secondary borders and focus rings.
 
 Type is Geist and Geist Mono, self-hosted via Fontsource, with the Latin subset preloaded.
 

@@ -170,12 +170,10 @@ p {
   background: var(--surface);
 }
 
-/* Small orange text on the peach secondary surface needs a deeper shade (5.0:1). */
+/* Small orange text on the peach secondary surface uses a deeper shade (5.2:1). */
 .section--surface,
 .on-tint {
-  --accent-text: light-dark(#9c4816, #e78a53);
-  /* On peach, deepen the focus ring for margin above 3:1. */
-  --focus-ring: light-dark(#b9561f, #e78a53);
+  --accent-text: light-dark(#984716, #ff914d);
 }
 
 .rule-top {
@@ -260,7 +258,7 @@ p {
 /* ---- Buttons ---------------------------------------------------------- */
 /*
  * One button system for the whole site: 15px semibold labels, 10px radius.
- * Primary #B9561F with white text is 4.76:1 (AA); hover #A94E19 is 5.54:1.
+ * Primary #FF914D with a near-black label is 8.0:1 (AAA); hover #FF7B29 is 6.9:1.
  */
 .btn {
   --btn-h: 44px;
@@ -323,7 +321,7 @@ p {
   font-size: 1rem;
 }
 
-/* Primary: deep brand orange, white label. */
+/* Primary: brand orange #FF914D, near-black label. */
 .btn--primary {
   background: var(--btn-primary-bg);
   color: var(--btn-primary-text);
@@ -486,7 +484,7 @@ p {
 }
 
 .prose li::marker {
-  color: var(--accent);
+  color: var(--accent-display);
 }
 
 .prose strong {

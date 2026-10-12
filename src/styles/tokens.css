@@ -12,7 +12,7 @@
   color-scheme: light dark;
 
   /* ---- Brand ---------------------------------------------------------- */
-  --brand-orange: #cd6525;
+  --brand-orange: #ff914d;
   --brand-charcoal: #171717;
   --brand-graphite: #242424;
   --brand-white: #ffffff;
@@ -54,36 +54,38 @@
   --text-inverse: light-dark(#f7f5f3, #171717);
 
   /* ---- Accent --------------------------------------------------------- */
-  /* Original brand orange: highlights, illustrations, indicators, focus rings, large display text. */
+  /* Primary brand orange #FF914D: fills, illustrations, indicators, chart lines, primary buttons. */
   --accent: var(--brand-orange);
-  /* Supporting shade for text-bearing orange fills (numbered badges) and hover. White text: 4.76:1. */
-  --accent-strong: #b9561f;
-  --accent-strong-hover: #a94e19;
-  /* Orange for small text. Light: 5.2:1 on bg, 5.5:1 on white. Dark: 7.0:1 on bg, 6.0:1 on elevated. */
-  --accent-text: light-dark(#a94e19, #e78a53);
-  /* Orange text on tinted (accent-soft / peach) chips. Light: 5.7:1. */
-  --accent-text-on-soft: light-dark(#9c4816, #e78a53);
-  /* Text and icons placed on orange fills. */
-  --on-accent: #ffffff;
-  --accent-soft: light-dark(rgb(205 101 37 / 0.08), rgb(205 101 37 / 0.14));
-  --accent-line: light-dark(rgb(205 101 37 / 0.35), rgb(205 101 37 / 0.45));
-  --accent-glow: rgb(205 101 37 / 0.22);
+  /* Orange for large display text and icons. Light: deeper same-hue #CD611D (3.7:1 on bg, 3.1:1 on peach). Dark: #FF914D (8.0:1). */
+  --accent-display: light-dark(#cd611d, #ff914d);
+  /* Text-bearing orange fills (numbered badges). Dark text on #FF914D: 8.0:1. */
+  --accent-strong: var(--brand-orange);
+  --accent-strong-hover: #ff7b29;
+  /* Orange for small text. Light: #A14C17 (5.6:1 on bg, 5.9:1 on white). Dark: #FF914D (8.0:1 on bg, 7.0:1 on elevated). */
+  --accent-text: light-dark(#a14c17, #ff914d);
+  /* Orange text on tinted (accent-soft / peach) chips. Light: 6.0:1. */
+  --accent-text-on-soft: light-dark(#984716, #ff914d);
+  /* Text and icons placed on orange fills: near-black, since white on #FF914D is only 2.2:1. */
+  --on-accent: #171717;
+  --accent-soft: light-dark(rgb(255 145 77 / 0.08), rgb(255 145 77 / 0.14));
+  --accent-line: light-dark(rgb(255 145 77 / 0.35), rgb(255 145 77 / 0.45));
+  --accent-glow: rgb(255 145 77 / 0.22);
 
   /* ---- Buttons ------------------------------------------------------- */
-  /* #B9561F keeps white 15px labels at AA (4.76:1); #CD6525 would be 3.83:1. */
-  --btn-primary-bg: #b9561f;
-  --btn-primary-hover: #a94e19;
-  --btn-primary-text: #ffffff;
+  /* Primary: #FF914D with near-black label (8.0:1). Hover #FF7B29 (6.9:1). White would be 2.2:1. */
+  --btn-primary-bg: var(--brand-orange);
+  --btn-primary-hover: #ff7b29;
+  --btn-primary-text: #171717;
   --btn-secondary-bg: light-dark(#ffffff, transparent);
-  --btn-secondary-text: light-dark(#a94e19, #e78a53);
-  --btn-secondary-border: light-dark(#cd6525, #4a4643);
-  --btn-secondary-hover-bg: light-dark(#fdf3ec, rgb(231 138 83 / 0.1));
-  --btn-secondary-hover-border: light-dark(#a94e19, #e78a53);
-  --btn-secondary-hover-text: light-dark(#8f4114, #f0a072);
+  --btn-secondary-text: light-dark(#a14c17, #ff914d);
+  --btn-secondary-border: light-dark(#ff914d, #4a4643);
+  --btn-secondary-hover-bg: light-dark(#fff4ed, rgb(255 145 77 / 0.1));
+  --btn-secondary-hover-border: light-dark(#cd611d, #ff914d);
+  --btn-secondary-hover-text: light-dark(#984716, #ffa66e);
   --btn-disabled-bg: light-dark(#ebe6e1, #2c2c2c);
   --btn-disabled-text: light-dark(#8f8882, #77726d);
-  /* Warm-orange focus ring: 3.6:1 on the light background, 6.0:1+ on dark surfaces. */
-  --focus-ring: light-dark(#cd6525, #e78a53);
+  /* Warm-orange focus ring: 3.7:1 on the light background, 7.0:1+ on dark surfaces. */
+  --focus-ring: light-dark(#cd611d, #ff914d);
   --btn-font-size: 0.9375rem;
   --radius-btn: 10px;
   --dur-btn: 200ms;

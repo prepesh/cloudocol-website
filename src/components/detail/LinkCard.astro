@@ -73,7 +73,7 @@ const { href, title, body, icon, eyebrow } = Astro.props;
 
   .lc:hover .lc__icon {
     background: var(--accent);
-    border-color: var(--accent);
+    border-color: var(--accent-display);
     color: var(--on-accent);
   }
 
@@ -86,7 +86,7 @@ const { href, title, body, icon, eyebrow } = Astro.props;
   }
 
   .lc:hover :global(.lc__arrow) {
-    color: var(--accent);
+    color: var(--accent-display);
     transform: translate(2px, -2px);
   }
 

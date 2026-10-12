@@ -106,7 +106,7 @@ const { study, featured = false } = Astro.props;
   }
 
   .work-card:hover :global(.work-card__arrow) {
-    color: var(--accent);
+    color: var(--accent-display);
     transform: translate(2px, -2px);
   }
 
@@ -131,7 +131,7 @@ const { study, featured = false } = Astro.props;
 
   .work-card__steps li + li::before {
     content: '→';
-    color: var(--accent);
+    color: var(--accent-display);
   }
 
   @media (min-width: 1024px) {
