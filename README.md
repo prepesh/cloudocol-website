@@ -97,16 +97,16 @@ One button system in both themes (`.btn`, tokens under "Buttons" in `tokens.css`
 
 | State | Light | Dark |
 | --- | --- | --- |
-| Primary | `#CD6525` fill, white text | `#CD6525` fill, white text |
-| Primary hover / pressed | `#B9561F` fill, white text | `#B9561F` fill, white text |
-| Secondary | White fill, `#CD6525` border and text | Transparent, graphite `#4A4643` border, `#E78A53` text |
-| Secondary hover | `#FDF3EC` tint, `#B9561F` border and text | Faint orange tint, `#E78A53` border |
+| Primary | `#B9561F` fill, white text (4.76:1) | `#B9561F` fill, white text (4.76:1) |
+| Primary hover / pressed | `#A94E19` fill, white text (5.54:1) | same |
+| Secondary | White fill, `#CD6525` border, `#A94E19` text (5.54:1) | Transparent, graphite `#4A4643` border, `#E78A53` text (7.0:1) |
+| Secondary hover | `#FDF3EC` tint, `#8F4114` text (6.6:1) | Faint orange tint, `#E78A53` border |
 | Focus | 2px `#CD6525` outline, 3px offset | 2px `#E78A53` outline, 3px offset |
 | Disabled | `#EBE6E1` fill, `#8F8882` text, no hover | `#2C2C2C` fill, `#77726D` text, no hover |
 
-All buttons share a 10px radius, 19px bold labels, 1.5px borders and 200ms transitions. Sizes are small (42px), default (48px) and large (56px).
+All buttons share a 10px radius, semibold labels, 1.5px borders and 200ms transitions. Sizes: small 38px / 14px, default 44px / 15px, large 50px / 16px.
 
-**Why 19px bold:** white on `#CD6525` is 3.83:1 and `#CD6525` text on white is 3.83:1. WCAG AA requires 4.5:1 for normal text but 3:1 for large text (at least 18.66px bold). Setting every label at large-text size keeps the exact brand orange and still passes AA. On peach section bands, secondary text and focus rings shift to `#B9561F` (3.8:1) for margin. Hover (4.76:1) and the dark secondary text (6.0–7.0:1) pass at any size.
+The fill is `#B9561F` rather than `#CD6525` because white on `#CD6525` is only 3.83:1, below AA for normal-size text. `#CD6525` stays the brand orange for highlights, icons, indicators, secondary borders and focus rings.
 
 Type is Geist and Geist Mono, self-hosted via Fontsource, with the Latin subset preloaded.
 

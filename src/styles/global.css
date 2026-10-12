@@ -174,8 +174,7 @@ p {
 .section--surface,
 .on-tint {
   --accent-text: light-dark(#9c4816, #e78a53);
-  /* On peach, deepen orange button text and focus rings for margin above 3:1. */
-  --btn-secondary-text: light-dark(#b9561f, #e78a53);
+  /* On peach, deepen the focus ring for margin above 3:1. */
   --focus-ring: light-dark(#b9561f, #e78a53);
 }
 
@@ -260,12 +259,11 @@ p {
 
 /* ---- Buttons ---------------------------------------------------------- */
 /*
- * One button system for the whole site. Labels are set at WCAG "large text"
- * size (19px bold), so brand orange #CD6525 with white text (3.83:1) and
- * orange secondary text meet AA. Hover #B9561F with white is 4.76:1.
+ * One button system for the whole site: 15px semibold labels, 10px radius.
+ * Primary #B9561F with white text is 4.76:1 (AA); hover #A94E19 is 5.54:1.
  */
 .btn {
-  --btn-h: 48px;
+  --btn-h: 44px;
   --btn-px: 1.25rem;
   display: inline-flex;
   align-items: center;
@@ -277,9 +275,9 @@ p {
   border-radius: var(--radius-btn);
   font-family: var(--font-sans);
   font-size: var(--btn-font-size);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1;
-  letter-spacing: -0.012em;
+  letter-spacing: -0.006em;
   white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
@@ -292,8 +290,8 @@ p {
 }
 
 .btn svg {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   flex: none;
   stroke-width: 2.25;
   transition: transform var(--dur-btn) var(--ease-out);
@@ -314,16 +312,18 @@ p {
 }
 
 .btn--sm {
-  --btn-h: 42px;
-  --btn-px: 1rem;
+  --btn-h: 38px;
+  --btn-px: 0.875rem;
+  font-size: 0.875rem;
 }
 
 .btn--lg {
-  --btn-h: 56px;
-  --btn-px: 1.5rem;
+  --btn-h: 50px;
+  --btn-px: 1.375rem;
+  font-size: 1rem;
 }
 
-/* Primary: brand orange, white label. */
+/* Primary: deep brand orange, white label. */
 .btn--primary {
   background: var(--btn-primary-bg);
   color: var(--btn-primary-text);
