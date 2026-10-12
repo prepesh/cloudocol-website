@@ -42,18 +42,18 @@ import { reasons } from '@/data/why';
   .why {
     /* Pinned to the dark palette in both themes; deeper than the dark page background. */
     color-scheme: dark;
-    --bg-elevated: #1d1d1d;
+    --bg-elevated: #1d1d1d; /* pinned graphite for this always-dark band */
     position: relative;
     overflow: hidden;
     padding-block: var(--section-y);
-    background: #171717;
+    background: var(--band);
     color: var(--text);
-    border-block: 1px solid #171717;
+    border-block: 1px solid var(--band);
   }
 
   :global([data-theme='dark']) .why {
     background: #101010;
-    border-color: #2a2a2a;
+    border-color: var(--band-line-soft);
   }
 
   .why__glow {
@@ -61,7 +61,7 @@ import { reasons } from '@/data/why';
     inset: 0;
     pointer-events: none;
     background:
-      radial-gradient(40% 55% at 0% 0%, rgb(205 101 37 / 0.2), transparent 70%),
+      radial-gradient(40% 55% at 0% 0%, var(--accent-glow), transparent 70%),
       linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px) 0 0 / 96px 96px;
     mask-image: linear-gradient(to bottom, #000, transparent 90%);
     -webkit-mask-image: linear-gradient(to bottom, #000, transparent 90%);
@@ -127,7 +127,7 @@ import { reasons } from '@/data/why';
     height: 10px;
     border-radius: 2px;
     background: var(--accent);
-    box-shadow: 0 0 18px rgb(205 101 37 / 0.6);
+    box-shadow: 0 0 18px var(--accent-line);
   }
 
   .why__list h3 {

@@ -116,10 +116,10 @@ const [lead, ...rest] = posts;
     justify-content: space-between;
     padding: var(--space-5);
     background:
-      radial-gradient(70% 90% at 100% 0%, rgb(205 101 37 / 0.35), transparent 70%),
-      linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px) 0 0 / 40px 40px,
-      #171717;
-    color: #f7f5f3;
+      radial-gradient(70% 90% at 100% 0%, var(--accent-glow), transparent 70%),
+      linear-gradient(to right, var(--band-line-soft) 1px, transparent 1px) 0 0 / 40px 40px,
+      var(--band);
+    color: var(--band-text);
   }
 
   .post__art-n {
@@ -133,7 +133,7 @@ const [lead, ...rest] = posts;
     font-size: var(--text-xs);
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #c9c4bf;
+    color: var(--band-muted);
   }
 
   .post__body {

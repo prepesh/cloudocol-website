@@ -89,7 +89,7 @@ p {
 }
 
 ::selection {
-  background: var(--accent);
+  background: var(--accent-strong);
   color: var(--on-accent);
 }
 
@@ -168,6 +168,12 @@ p {
 
 .section--surface {
   background: var(--surface);
+}
+
+/* Small orange text on the peach secondary surface needs a deeper shade (5.0:1). */
+.section--surface,
+.on-tint {
+  --accent-text: light-dark(#9c4816, #e78a53);
 }
 
 .rule-top {
@@ -300,13 +306,13 @@ p {
 }
 
 .btn--primary {
-  background: var(--accent);
+  background: var(--accent-strong);
   color: var(--on-accent);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 1px 2px rgb(120 50 10 / 0.25);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 1px 2px var(--shadow-color);
 }
 
 .btn--primary:hover {
-  background: var(--accent-hover);
+  background: var(--accent-strong-hover);
 }
 
 .btn--secondary {
@@ -317,7 +323,7 @@ p {
 
 .btn--secondary:hover {
   border-color: var(--text-muted);
-  background: var(--surface);
+  background: var(--fill);
 }
 
 .btn--ghost {
@@ -353,7 +359,7 @@ p {
 .tag--accent {
   border-color: var(--accent-line);
   background: var(--accent-soft);
-  color: var(--accent-text);
+  color: var(--accent-text-on-soft);
 }
 
 .tag--dashed {

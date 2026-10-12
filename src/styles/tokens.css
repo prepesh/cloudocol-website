@@ -18,48 +18,70 @@
   --brand-white: #ffffff;
   --brand-offwhite: #faf8f6;
 
-  /* ---- Surfaces ------------------------------------------------------- */
+  /* ---- Surfaces ------------------------------------------------------ */
   --bg: light-dark(#faf8f6, #171717);
-  --bg-elevated: light-dark(#ffffff, #202020);
-  --surface: light-dark(#f2efec, #202020);
-  --surface-2: light-dark(#ebe7e2, #272727);
-  --surface-3: light-dark(#e2ddd7, #2e2e2e);
+  /* Cards, menus, windows. Light: white. Dark: elevated graphite. */
+  --bg-elevated: light-dark(#ffffff, #242424);
+  /* Secondary surface for section bands and feature panels. Light: subtle peach. Dark: graphite. */
+  --surface: light-dark(#f1e3d9, #202020);
+  /* Neutral fills for small UI inside cards (chips, sidebars, inputs) — keeps peach for big areas only. */
+  --fill: light-dark(#f4f0ec, #2a2a2a);
+  --surface-2: light-dark(#ece6e0, #2e2e2e);
+  --surface-3: light-dark(#e3dcd5, #363636);
   --surface-inverse: light-dark(#171717, #f7f5f3);
-  --overlay: light-dark(rgb(250 248 246 / 0.82), rgb(23 23 23 / 0.78));
+  --overlay: light-dark(rgb(250 248 246 / 0.84), rgb(23 23 23 / 0.8));
+
+  /* Always-charcoal panels (Why Cloudocol, CTA bands, article art). */
+  --band: #171717;
+  --band-deep: light-dark(#171717, #101010);
+  --band-line: light-dark(#171717, #2a2a2a);
+  --band-line-soft: #2a2a2a;
+  --band-text: #f7f5f3;
+  --band-muted: #c9c4bf;
 
   /* ---- Lines ---------------------------------------------------------- */
-  --border: light-dark(#e5e0da, #343434);
-  --border-strong: light-dark(#d4ccc4, #444240);
-  --border-subtle: light-dark(#eeeae6, #2a2a2a);
+  --border: light-dark(#e5e0db, #343434);
+  --border-strong: light-dark(#d6cec6, #444240);
+  --border-subtle: light-dark(#efebe7, #2a2a2a);
+  /* Form field outlines: >= 3:1 against the field's surroundings (WCAG 1.4.11). */
+  --field-border: light-dark(#958d86, #7a746f);
 
   /* ---- Text ----------------------------------------------------------- */
   --text: light-dark(#171717, #f7f5f3);
-  --text-2: light-dark(#45403b, #cfc9c3);
-  /* #77716C from the palette, darkened a touch so small text stays ≥4.5:1 on surfaces. */
-  --text-muted: light-dark(#6c6661, #a39d97);
+  --text-2: light-dark(#3f3a36, #d6d1cd);
+  /* Secondary text: 6.3:1 on light bg, 5.3:1 on peach; 7.4:1+ on dark surfaces. */
+  --text-muted: light-dark(#615b56, #b7b2ae);
   --text-inverse: light-dark(#f7f5f3, #171717);
 
   /* ---- Accent --------------------------------------------------------- */
+  /* Original brand orange: highlights, illustrations, indicators, focus rings, large display text. */
   --accent: var(--brand-orange);
-  --accent-hover: light-dark(#b9571c, #dc7638);
-  /* Orange for small text: AA (≥4.5:1) against --bg in each theme. */
-  --accent-text: light-dark(#a84d16, #ea8a50);
-  /* Text placed on an orange fill (charcoal on #CD6525 = 4.7:1). */
-  --on-accent: #171717;
-  --accent-soft: light-dark(rgb(205 101 37 / 0.09), rgb(205 101 37 / 0.14));
+  /* Fills that carry text (primary buttons, numbered badges). White text: 5.5:1 light, 4.8:1 dark. */
+  --accent-strong: light-dark(#a94e19, #b8561c);
+  --accent-strong-hover: light-dark(#8f4114, #a94e19);
+  /* Orange for small text. Light: 5.2:1 on bg, 5.5:1 on white. Dark: 7.0:1 on bg, 6.0:1 on elevated. */
+  --accent-text: light-dark(#a94e19, #e78a53);
+  /* Orange text on tinted (accent-soft / peach) chips. Light: 5.7:1. */
+  --accent-text-on-soft: light-dark(#9c4816, #e78a53);
+  /* Text and icons placed on orange fills. */
+  --on-accent: #ffffff;
+  --accent-soft: light-dark(rgb(205 101 37 / 0.08), rgb(205 101 37 / 0.14));
   --accent-line: light-dark(rgb(205 101 37 / 0.35), rgb(205 101 37 / 0.45));
+  --accent-glow: rgb(205 101 37 / 0.22);
 
   /* ---- Status --------------------------------------------------------- */
-  --success: light-dark(#2f7d4f, #5fbf86);
+  --success: light-dark(#2a7247, #5fbf86);
   --success-soft: light-dark(rgb(47 125 79 / 0.1), rgb(95 191 134 / 0.14));
+  --warning: light-dark(#80601a, #e2c07a);
+  --warning-soft: light-dark(#f6efe2, #2f2a20);
   --danger: light-dark(#b42318, #f2856d);
   --danger-soft: light-dark(rgb(180 35 24 / 0.08), rgb(242 133 109 / 0.12));
 
   /* ---- Data viz (interface mockups) ----------------------------------- */
   --chart-1: var(--brand-orange);
   --chart-2: light-dark(#3b3733, #d9d3cd);
-  --chart-3: light-dark(#b9b1a9, #5a5652);
-  --chart-grid: light-dark(#ece7e2, #2c2c2c);
+  --chart-3: light-dark(#b3aba3, #5a5652);
+  --chart-grid: light-dark(#ece7e2, #2e2e2e);
 
   /* ---- Depth ---------------------------------------------------------- */
   --shadow-color: light-dark(rgb(72 48 28 / 0.08), rgb(0 0 0 / 0.45));

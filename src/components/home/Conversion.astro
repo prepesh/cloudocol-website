@@ -6,7 +6,7 @@ import { site } from '@/config/site';
 
 <section id="contact" class="section conversion" aria-labelledby="conversion-title">
   <div class="container">
-    <div class="conversion__panel">
+    <div class="conversion__panel on-tint">
       <div class="conversion__bg" aria-hidden="true"></div>
       <div class="conversion__copy">
         <p class="eyebrow" data-reveal>Start a project</p>
@@ -65,7 +65,7 @@ import { site } from '@/config/site';
     inset: 0;
     z-index: -1;
     background:
-      radial-gradient(50% 60% at 0% 100%, light-dark(rgb(205 101 37 / 0.16), rgb(205 101 37 / 0.22)), transparent 70%),
+      radial-gradient(50% 60% at 0% 100%, var(--accent-glow), transparent 70%),
       radial-gradient(30% 40% at 100% 0%, var(--accent-soft), transparent 70%),
       linear-gradient(to right, var(--border-subtle) 1px, transparent 1px) 0 0 / 56px 56px,
       linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px) 0 0 / 56px 56px;

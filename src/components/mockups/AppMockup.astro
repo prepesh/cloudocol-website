@@ -163,7 +163,7 @@ const gradientId = `grad-${app.name.toLowerCase().replace(/\W+/g, '-')}-${Math.r
     height: 34px;
     padding: 0 12px;
     border-bottom: 1px solid var(--border);
-    background: var(--surface);
+    background: var(--fill);
   }
 
   .mock__dots {
@@ -207,7 +207,7 @@ const gradientId = `grad-${app.name.toLowerCase().replace(/\W+/g, '-')}-${Math.r
     gap: 14px;
     padding: 14px 10px;
     border-right: 1px solid var(--border);
-    background: var(--surface);
+    background: var(--fill);
   }
 
   .mock__brand {
@@ -320,7 +320,7 @@ const gradientId = `grad-${app.name.toLowerCase().replace(/\W+/g, '-')}-${Math.r
   }
 
   .mock__btn {
-    background: var(--accent);
+    background: var(--accent-strong);
     border-color: transparent;
     color: var(--on-accent);
   }
@@ -534,12 +534,12 @@ const gradientId = `grad-${app.name.toLowerCase().replace(/\W+/g, '-')}-${Math.r
 
   .mock__status.is-accent {
     background: var(--accent-soft);
-    color: var(--accent-text);
+    color: var(--accent-text-on-soft);
   }
 
   .mock__status.is-warn {
-    background: light-dark(#f6efe2, #2f2a20);
-    color: light-dark(#80601a, #e2c07a);
+    background: var(--warning-soft);
+    color: var(--warning);
   }
 
   /* Wipe-in animation. Replays whenever the mockup becomes displayed (e.g. tab switch). */

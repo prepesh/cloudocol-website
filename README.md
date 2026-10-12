@@ -68,10 +68,31 @@ Each detail page has the same structure: a breadcrumb header, overview, capabili
 
 ## Design system
 
-- **Brand:** Cloudocol Orange `#CD6525`, with Deep Charcoal `#171717`, Graphite `#242424`, Warm Off-White `#FAF8F6`, Light Surface `#F2EFEC`.
-- **Tokens:** every themed color is declared once in `src/styles/tokens.css` with CSS `light-dark()`. The active theme is chosen by `color-scheme` on `<html>`. Any subtree can be pinned to a theme by setting `color-scheme` on it (the charcoal "Why Cloudocol" section uses this).
-- **Accessible orange:** `--accent` (`#CD6525`) is used for fills, indicators and large display text. `--accent-text` is a darker or lighter variant that passes WCAG AA for small text in each theme. Primary buttons put charcoal text on `#CD6525` (4.7:1).
-- **Type:** Geist and Geist Mono, self-hosted via Fontsource, with the Latin subset preloaded.
+All colours live in `src/styles/tokens.css` as tokens declared once with CSS `light-dark()`. The active theme is chosen by `color-scheme` on `<html>`, and a subtree can be pinned to one theme by setting `color-scheme` on it (the charcoal "Why Cloudocol" band does this).
+
+| Role | Light | Dark | Token |
+| --- | --- | --- | --- |
+| Page background | `#FAF8F6` | `#171717` | `--bg` |
+| Cards, menus, windows | `#FFFFFF` | `#242424` | `--bg-elevated` |
+| Secondary surface (section bands, feature panels) | `#F1E3D9` peach | `#202020` graphite | `--surface` |
+| Small neutral fills inside cards | `#F4F0EC` | `#2A2A2A` | `--fill` |
+| Primary text | `#171717` | `#F7F5F3` | `--text` |
+| Secondary text | `#615B56` | `#B7B2AE` | `--text-muted` |
+| Borders | `#E5E0DB` | `#343434` | `--border` |
+| Form field outlines | `#958D86` | `#7A746F` | `--field-border` |
+| Brand orange: highlights, icons, indicators, focus rings, large display text | `#CD6525` | `#CD6525` | `--accent` |
+| Small orange text | `#A94E19` | `#E78A53` | `--accent-text` |
+| Primary buttons and text-bearing orange fills (white text) | `#A94E19` | `#B8561C` | `--accent-strong` |
+
+### Contrast (WCAG 2.2)
+
+- Body and secondary text pass AA in both themes: secondary text is 6.3:1 on the light background, 5.3:1 on peach, and 7.4:1 or more on dark surfaces.
+- `#CD6525` is never used for small text on light surfaces (3.6–3.8:1). Small orange text uses `#A94E19` (5.2:1 on the page background), or `#9C4816` on peach and tinted chips (5.0–5.7:1).
+- White on `#CD6525` measures 3.83:1, below AA for button-size text. So dark-mode buttons use `#B8561C` (4.79:1, hover `#A94E19` 5.54:1), and light-mode buttons use `#A94E19` (5.54:1, hover `#8F4114` 7.16:1). White icons on `#CD6525` pass the 3:1 graphics minimum.
+- Field outlines and focus rings meet the 3:1 non-text minimum in both themes.
+- An axe-core run over every page in both themes reports 0 contrast or structure issues.
+
+Type is Geist and Geist Mono, self-hosted via Fontsource, with the Latin subset preloaded.
 
 ## Theme behaviour
 
