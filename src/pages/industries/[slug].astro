@@ -1,0 +1,221 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import DetailHero from '@/components/detail/DetailHero.astro';
+import FeatureGrid from '@/components/detail/FeatureGrid.astro';
+import LinkCard from '@/components/detail/LinkCard.astro';
+import PagerNav from '@/components/detail/PagerNav.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { industries, type Industry } from '@/data/industries';
+import { serviceById } from '@/data/services';
+import { productById, productDetails } from '@/data/products';
+
+export const getStaticPaths = (() => industries.map((industry) => ({ params: { slug: industry.slug }, props: { industry } }))) satisfies GetStaticPaths;
+
+interface Props {
+  industry: Industry;
+}
+
+const { industry } = Astro.props;
+const index = industries.indexOf(industry);
+const prev = industries[index - 1];
+const next = industries[index + 1];
+const relatedServices = industry.services.map((id) => serviceById(id)!).filter(Boolean);
+const relatedSolutions = industry.solutions.map((id) => productById(id)!).filter(Boolean);
+import { inline } from '@/config/content-utils';
+---
+
+<BaseLayout title={`Software for ${industry.name}`} description={`${industry.problem} ${industry.tagline}`}>
+  <DetailHero
+    crumbs={[{ label: 'Industries', href: '/industries' }, { label: industry.name }]}
+    eyebrow="Industry"
+    icon={industry.icon}
+    title={industry.name}
+    lead={industry.tagline}
+    primary={{ label: 'Discuss your challenge', href: '/contact' }}
+    secondary={{ label: 'See how we help', href: '#applications' }}
+  >
+    <div slot="visual" class="glance">
+      <div class="glance__block glance__block--problem">
+        <p class="glance__label mono">The problem</p>
+        <p class="glance__text">{industry.problem}</p>
+      </div>
+      <span class="glance__arrow" aria-hidden="true"><Icon name="arrow-down" size={18} /></span>
+      <div class="glance__block">
+        <p class="glance__label mono">How we help</p>
+        <ul role="list" class="glance__list">
+          {
+            industry.help.map((h) => (
+              <li>
+                <Icon name="check" size={16} strokeWidth={2.2} />
+                {h}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </DetailHero>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div class="stack">
+          <p class="eyebrow" data-reveal>Common challenges</p>
+          <h2 class="h2" data-reveal style="--reveal-i:1">What slows {inline(industry.name)} teams down.</h2>
+        </div>
+        <p class="lead" data-reveal style="--reveal-i:2">{industry.overview}</p>
+      </div>
+      <FeatureGrid items={industry.challenges} numbered />
+    </div>
+  </section>
+
+  <section id="applications" class="section section--surface">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>How we help</p>
+        <h2 class="h2" data-reveal style="--reveal-i:1">Software that removes the friction.</h2>
+        <p class="lead" data-reveal style="--reveal-i:2">Examples of what we can design and build — always tailored to your processes and priorities.</p>
+      </div>
+      <FeatureGrid items={industry.applications} columns={2} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div class="stack">
+          <p class="eyebrow" data-reveal>Relevant services</p>
+          <h2 class="h2" data-reveal style="--reveal-i:1">The capabilities we bring.</h2>
+        </div>
+        <a href="/services" class="btn btn--secondary head-btn" data-reveal style="--reveal-i:2">All services</a>
+      </div>
+      <ul role="list" class="cards">
+        {
+          relatedServices.map((s, i) => (
+            <li data-reveal style={`--reveal-i:${i}`}>
+              <LinkCard href={`/services/${s.slug}`} icon={s.icon} eyebrow="Service" title={s.title} body={s.summary} />
+            </li>
+          ))
+        }
+      </ul>
+
+      <h3 class="sub-title">Related solutions</h3>
+      <ul role="list" class="cards">
+        {
+          relatedSolutions.map((p, i) => (
+            <li data-reveal style={`--reveal-i:${i}`}>
+              <LinkCard href={`/solutions/${productDetails[p.id].slug}`} icon={p.icon} eyebrow="Solution" title={p.label} body={p.description} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <div class="rule-top">
+    <PagerNav
+      label="More industries"
+      prev={prev && { label: prev.name, href: `/industries/${prev.slug}` }}
+      next={next && { label: next.name, href: `/industries/${next.slug}` }}
+    />
+  </div>
+
+  <CtaBand title={`Working in ${inline(industry.name)}? Let's solve your hardest problem.`} />
+</BaseLayout>
+
+<style>
+  .glance {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-6);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border);
+    background:
+      radial-gradient(70% 60% at 100% 0%, var(--accent-soft), transparent 70%),
+      linear-gradient(to right, var(--border-subtle) 1px, transparent 1px) 0 0 / 24px 24px,
+      var(--surface);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .glance__block {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--accent-line);
+    background: var(--bg-elevated);
+  }
+
+  .glance__block--problem {
+    border: 1px dashed var(--border-strong);
+    background: transparent;
+  }
+
+  .glance__label {
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .glance__text {
+    font-size: var(--text-md);
+    color: var(--text-2);
+  }
+
+  .glance__arrow {
+    justify-self: center;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .glance__list {
+    display: grid;
+    gap: 10px;
+    font-weight: 500;
+  }
+
+  .glance__list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .glance__list :global(svg) {
+    color: var(--accent-display);
+  }
+
+  .stack {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .head-btn {
+    justify-self: start;
+  }
+
+  .cards {
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+
+  .sub-title {
+    margin: var(--space-8) 0 var(--space-5);
+    font-size: var(--text-xl);
+    letter-spacing: -0.025em;
+  }
+
+  @media (min-width: 1024px) {
+    .head-btn {
+      justify-self: end;
+    }
+  }
+</style>

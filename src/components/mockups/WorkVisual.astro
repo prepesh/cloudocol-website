@@ -1,0 +1,196 @@
+---
+import AppMockup from '@/components/mockups/AppMockup.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { products } from '@/data/products';
+import type { CaseStudy } from '@/data/work';
+
+interface Props {
+  visual: CaseStudy['visual'];
+  class?: string;
+}
+
+const { visual, class: className } = Astro.props;
+const appFor = { property: products[1].app, inventory: products[4].app } as const;
+---
+
+<div class:list={['wv', `wv--${visual}`, className]} aria-hidden="true">
+  {
+    visual === 'documents' ? (
+      <div class="wv__docs">
+        <div class="wv__doc wv__doc--back" />
+        <div class="wv__doc">
+          <div class="wv__doc-head">
+            <Icon name="file-text" size={14} />
+            <span class="mono">statement_0923.pdf</span>
+          </div>
+          {[70, 92, 54, 84, 62, 88, 46].map((w, i) => (
+            <i style={`width:${w}%`} class:list={{ hl: i === 1 || i === 4 }} />
+          ))}
+        </div>
+        <div class="wv__panel">
+          <p class="wv__panel-title">
+            <Icon name="sparkles" size={13} /> Extracted fields
+          </p>
+          {[
+            ['Account', 'Operating'],
+            ['Period', 'Sep 2026'],
+            ['Closing balance', '$48,210.00'],
+          ].map(([k, v], i) => (
+            <div class="wv__field">
+              <span>{k}</span>
+              <span class="mono">{v}</span>
+              <b style={`--c:${[96, 99, 74][i]}%`} />
+            </div>
+          ))}
+          <span class="wv__review">1 field needs review</span>
+        </div>
+      </div>
+    ) : (
+      <div class="wv__frame">
+        <AppMockup app={appFor[visual]} path={`${visual}/overview`} />
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .wv {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    background:
+      radial-gradient(80% 70% at 100% 0%, var(--accent-soft), transparent 70%),
+      linear-gradient(to right, var(--border-subtle) 1px, transparent 1px) 0 0 / 28px 28px,
+      linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px) 0 0 / 28px 28px,
+      var(--fill);
+  }
+
+  .wv__frame {
+    position: absolute;
+    left: 10%;
+    top: 12%;
+    width: 640px;
+    transition: transform 700ms var(--ease-out);
+  }
+
+  .wv__docs {
+    position: absolute;
+    inset: 36px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    font-size: 11px;
+    transition: transform 700ms var(--ease-out);
+  }
+
+  .wv__doc {
+    position: relative;
+    width: 44%;
+    max-width: 210px;
+    aspect-ratio: 3 / 4;
+    padding: 14px;
+    display: grid;
+    align-content: start;
+    gap: 9px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    box-shadow: var(--shadow-md);
+    transform: rotate(-3deg);
+  }
+
+  .wv__doc--back {
+    position: absolute;
+    transform: rotate(-9deg) translate(-36%, 4%);
+    opacity: 0.7;
+  }
+
+  .wv__doc-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+    font-size: 10px;
+    color: var(--text-muted);
+  }
+
+  .wv__doc i {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--surface-3);
+  }
+
+  .wv__doc i.hl {
+    background: var(--accent-soft);
+    outline: 1.5px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .wv__panel {
+    position: relative;
+    z-index: 1;
+    width: 48%;
+    max-width: 230px;
+    margin-left: -6%;
+    padding: 12px;
+    display: grid;
+    gap: 8px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .wv__panel-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .wv__panel-title :global(svg) {
+    color: var(--accent-display);
+  }
+
+  .wv__field {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 8px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    background: var(--fill);
+  }
+
+  .wv__field span:first-child {
+    color: var(--text-muted);
+  }
+
+  .wv__field b {
+    grid-column: 1 / -1;
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(to right, var(--accent) var(--c), var(--surface-3) var(--c));
+  }
+
+  .wv__review {
+    justify-self: start;
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    font-size: 10px;
+    font-weight: 500;
+  }
+
+  :global(a:hover) .wv__frame,
+  :global(a:focus-visible) .wv__frame {
+    transform: translate(-3%, -3%);
+  }
+
+  :global(a:hover) .wv__docs,
+  :global(a:focus-visible) .wv__docs {
+    transform: scale(1.03);
+  }
+</style>

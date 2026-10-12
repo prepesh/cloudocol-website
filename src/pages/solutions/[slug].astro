@@ -1,0 +1,262 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import DetailHero from '@/components/detail/DetailHero.astro';
+import ChecklistCard from '@/components/detail/ChecklistCard.astro';
+import FeatureGrid from '@/components/detail/FeatureGrid.astro';
+import LinkCard from '@/components/detail/LinkCard.astro';
+import FaqList from '@/components/detail/FaqList.astro';
+import PagerNav from '@/components/detail/PagerNav.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import AppMockup from '@/components/mockups/AppMockup.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { products, productDetails, type ProductConcept } from '@/data/products';
+import { serviceById } from '@/data/services';
+import { industryBySlug } from '@/data/industries';
+
+export const getStaticPaths = (() =>
+  products.map((product) => ({ params: { slug: productDetails[product.id].slug }, props: { product } }))) satisfies GetStaticPaths;
+
+interface Props {
+  product: ProductConcept;
+}
+
+const { product } = Astro.props;
+const detail = productDetails[product.id];
+const index = products.indexOf(product);
+const prev = products[index - 1];
+const next = products[index + 1];
+const relatedServices = detail.services.map((id) => serviceById(id)!).filter(Boolean);
+const relatedIndustries = detail.industries.map((slug) => industryBySlug(slug)!).filter(Boolean);
+const primaryService = relatedServices[0]?.id ?? 'saas';
+import { inline } from '@/config/content-utils';
+---
+
+<BaseLayout title={`${product.label} software`} description={`${product.description} ${detail.tagline}`}>
+  <DetailHero
+    crumbs={[{ label: 'Solutions', href: '/solutions' }, { label: product.label }]}
+    eyebrow="Solution"
+    icon={product.icon}
+    title={product.title}
+    lead={detail.tagline}
+    primary={{ label: `Plan your ${inline(product.label)} platform`, href: `/contact?service=${primaryService}` }}
+    secondary={{ label: 'See key modules', href: '#modules' }}
+    note="Illustrative concept · sample data"
+  >
+    <AppMockup slot="visual" app={product.app} path={`${product.id}/${product.app.nav[0].toLowerCase()}`} />
+  </DetailHero>
+
+  <div class="container">
+    <p class="concept" role="note">
+      <Icon name="info" size={16} />
+      <span>
+        This page describes a category of software Cloudocol designs and builds for clients. It is not an off-the-shelf product; the
+        interface shown is a design concept with sample data.
+      </span>
+    </p>
+  </div>
+
+  <section class="section">
+    <div class="container split">
+      <div class="stack">
+        <p class="eyebrow" data-reveal>Overview</p>
+        <h2 class="h2 h2--md" data-reveal style="--reveal-i:1">{product.description}</h2>
+        {
+          detail.overview.map((p, i) => (
+            <p class={i === 0 ? 'lead' : 'muted'} data-reveal style={`--reveal-i:${i + 2}`}>
+              {p}
+            </p>
+          ))
+        }
+      </div>
+      <ChecklistCard title="Problems it solves" items={detail.problems} />
+    </div>
+  </section>
+
+  <section id="modules" class="section section--surface">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>Key modules</p>
+        <h2 class="h2" data-reveal style="--reveal-i:1">Built from the capabilities you actually need.</h2>
+        <p class="lead" data-reveal style="--reveal-i:2">Typical building blocks — selected, combined, and configured around your processes.</p>
+      </div>
+      <FeatureGrid items={detail.modules} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split split--even">
+      <div class="stack">
+        <p class="eyebrow" data-reveal>Integrations</p>
+        <h2 class="h2" data-reveal style="--reveal-i:1">Connected to the tools you already use.</h2>
+        <p class="muted" data-reveal style="--reveal-i:2">
+          Integrations are planned from the start, with a clear source of truth for every type of data. Common examples include:
+        </p>
+        <ul role="list" class="int-list" data-reveal style="--reveal-i:3">
+          {
+            detail.integrations.map((i) => (
+              <li>
+                <Icon name="plug" size={15} />
+                {i}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="stack">
+        <p class="eyebrow" data-reveal>Who it's for</p>
+        <h2 class="h2" data-reveal style="--reveal-i:1">Industries that rely on it.</h2>
+        <ul role="list" class="cards cards--tight">
+          {
+            relatedIndustries.map((ind, i) => (
+              <li data-reveal style={`--reveal-i:${i}`}>
+                <LinkCard href={`/industries/${ind.slug}`} icon={ind.icon} title={ind.name} body={ind.problem} />
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div class="stack">
+          <p class="eyebrow" data-reveal>How we build it</p>
+          <h2 class="h2" data-reveal style="--reveal-i:1">The services behind this solution.</h2>
+        </div>
+        <a href="/process" class="btn btn--secondary head-btn" data-reveal style="--reveal-i:2">
+          Our process
+          <Icon name="arrow-right" class="btn__arrow" />
+        </a>
+      </div>
+      <ul role="list" class="cards">
+        {
+          relatedServices.map((s, i) => (
+            <li data-reveal style={`--reveal-i:${i}`}>
+              <LinkCard href={`/services/${s.slug}`} icon={s.icon} eyebrow="Service" title={s.title} body={s.summary} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container faq-wrap">
+      <div class="stack">
+        <p class="eyebrow" data-reveal>FAQ</p>
+        <h2 class="h2" data-reveal style="--reveal-i:1">Common questions.</h2>
+        <p class="muted" data-reveal style="--reveal-i:2">
+          Have another question? <a class="link" href={`/contact?service=${primaryService}`}>Ask us directly</a>.
+        </p>
+      </div>
+      <FaqList items={detail.faqs} />
+    </div>
+  </section>
+
+  <div class="rule-top">
+    <PagerNav
+      label="More solutions"
+      prev={prev && { label: prev.label, href: `/solutions/${productDetails[prev.id].slug}` }}
+      next={next && { label: next.label, href: `/solutions/${productDetails[next.id].slug}` }}
+    />
+  </div>
+
+  <CtaBand title={`Plan a ${inline(product.label)} platform built around your business.`} />
+</BaseLayout>
+
+<style>
+  .concept {
+    display: flex;
+    gap: 10px;
+    margin-top: var(--space-6);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    border: 1px dashed var(--border-strong);
+    font-size: var(--text-sm);
+    color: var(--text-2);
+  }
+
+  .concept :global(svg) {
+    flex: none;
+    margin-top: 2px;
+    color: var(--accent-text);
+  }
+
+  .split {
+    display: grid;
+    gap: var(--space-7);
+    align-items: start;
+  }
+
+  .stack {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+  }
+
+  .head-btn {
+    justify-self: start;
+  }
+
+  .int-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: var(--space-2);
+  }
+
+  .int-list li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    font-size: var(--text-sm);
+    font-weight: 500;
+  }
+
+  .int-list :global(svg) {
+    color: var(--accent-text);
+  }
+
+  .cards {
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+
+  .cards--tight {
+    grid-template-columns: 1fr;
+    margin-top: var(--space-2);
+  }
+
+  .faq-wrap {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 1024px) {
+    .split {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: var(--space-9);
+    }
+
+    .split--even {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .head-btn {
+      justify-self: end;
+    }
+
+    .faq-wrap {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: var(--space-9);
+    }
+  }
+</style>

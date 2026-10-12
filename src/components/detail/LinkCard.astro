@@ -1,0 +1,108 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+
+interface Props {
+  href: string;
+  title: string;
+  body?: string;
+  icon?: string;
+  eyebrow?: string;
+}
+
+const { href, title, body, icon, eyebrow } = Astro.props;
+---
+
+<a href={href} class="lc">
+  <div class="lc__top">
+    {
+      icon && (
+        <span class="lc__icon">
+          <Icon name={icon} size={20} />
+        </span>
+      )
+    }
+    <Icon name="arrow-up-right" size={18} class="lc__arrow" />
+  </div>
+  {eyebrow && <p class="lc__eyebrow mono">{eyebrow}</p>}
+  <h3 class="lc__title">{title}</h3>
+  {body && <p class="lc__body">{body}</p>}
+</a>
+
+<style>
+  .lc {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    height: 100%;
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    transition:
+      border-color var(--dur) var(--ease-out),
+      box-shadow var(--dur) var(--ease-out),
+      transform var(--dur) var(--ease-out);
+  }
+
+  .lc:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  .lc__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--space-2);
+  }
+
+  .lc__icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    color: var(--text);
+    transition:
+      background-color var(--dur),
+      color var(--dur),
+      border-color var(--dur);
+  }
+
+  .lc:hover .lc__icon {
+    background: var(--accent);
+    border-color: var(--accent-display);
+    color: var(--on-accent);
+  }
+
+  .lc :global(.lc__arrow) {
+    margin-left: auto;
+    color: var(--text-muted);
+    transition:
+      transform var(--dur) var(--ease-out),
+      color var(--dur);
+  }
+
+  .lc:hover :global(.lc__arrow) {
+    color: var(--accent-display);
+    transform: translate(2px, -2px);
+  }
+
+  .lc__eyebrow {
+    font-size: var(--text-xs);
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+  }
+
+  .lc__title {
+    font-size: var(--text-lg);
+    letter-spacing: -0.02em;
+  }
+
+  .lc__body {
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+  }
+</style>

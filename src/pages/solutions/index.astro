@@ -1,0 +1,199 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import DetailHero from '@/components/detail/DetailHero.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import AppMockup from '@/components/mockups/AppMockup.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { products, productDetails } from '@/data/products';
+---
+
+<BaseLayout
+  title="Solutions"
+  description="Business management, property management, CRM, accounting, inventory, and workflow automation platforms — designed and built around the way your business works."
+>
+  <DetailHero
+    crumbs={[{ label: 'Solutions' }]}
+    eyebrow="Solutions"
+    title="Software Built Around the Way Your Business Works."
+    lead="We design and build business platforms across six categories — each configured around your processes, data, and team instead of forcing you into someone else's workflow."
+    primary={{ label: 'Start a Project', href: '/contact' }}
+    secondary={{ label: 'Explore services', href: '/services' }}
+  >
+    <p class="concept">
+      <Icon name="info" size={16} />
+      Interfaces shown are illustrative design concepts with sample data — not launched products.
+    </p>
+  </DetailHero>
+
+  <section class="section">
+    <div class="container sol-grid">
+      {
+        products.map((p, i) => (
+          <a href={`/solutions/${productDetails[p.id].slug}`} class="sol" data-reveal style={`--reveal-i:${i % 2}`}>
+            <div class="sol__media" aria-hidden="true">
+              <div class="sol__frame">
+                <AppMockup app={p.app} path={`${p.id}/overview`} />
+              </div>
+            </div>
+            <div class="sol__body">
+              <p class="sol__label">
+                <Icon name={p.icon} size={16} />
+                {p.label}
+              </p>
+              <h2 class="sol__title">{p.title}</h2>
+              <p class="sol__desc">{p.description}</p>
+              <ul role="list" class="sol__features">
+                {p.features.map((f) => (
+                  <li>
+                    <Icon name="check" size={15} strokeWidth={2.2} />
+                    {f}
+                  </li>
+                ))}
+              </ul>
+              <span class="sol__more">
+                Explore solution <Icon name="arrow-right" size={16} />
+              </span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <CtaBand title="Not sure which solution fits? Let's talk it through." />
+</BaseLayout>
+
+<style>
+  .concept {
+    display: inline-flex;
+    gap: 10px;
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    border: 1px dashed var(--border-strong);
+    background: var(--bg-elevated);
+    font-size: var(--text-sm);
+    color: var(--text-2);
+  }
+
+  .concept :global(svg) {
+    flex: none;
+    margin-top: 2px;
+    color: var(--accent-text);
+  }
+
+  .sol-grid {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .sol {
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    overflow: hidden;
+    transition:
+      border-color var(--dur) var(--ease-out),
+      box-shadow var(--dur) var(--ease-out);
+  }
+
+  .sol:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .sol__media {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+    background:
+      radial-gradient(80% 70% at 100% 0%, var(--accent-soft), transparent 70%),
+      linear-gradient(to right, var(--border-subtle) 1px, transparent 1px) 0 0 / 28px 28px,
+      linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px) 0 0 / 28px 28px,
+      var(--fill);
+  }
+
+  .sol__frame {
+    position: absolute;
+    left: 8%;
+    top: 12%;
+    width: 640px;
+    transition: transform 700ms var(--ease-out);
+  }
+
+  .sol:hover .sol__frame {
+    transform: translate(-3%, -3%);
+  }
+
+  .sol__body {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-6);
+    flex: 1;
+    align-content: start;
+  }
+
+  .sol__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+  }
+
+  .sol__title {
+    font-size: var(--text-xl);
+    letter-spacing: -0.025em;
+  }
+
+  .sol__desc {
+    color: var(--text-muted);
+  }
+
+  .sol__features {
+    display: grid;
+    gap: 6px;
+    margin-top: var(--space-2);
+    font-size: var(--text-sm);
+    font-weight: 500;
+  }
+
+  .sol__features li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .sol__features :global(svg) {
+    color: var(--accent-display);
+  }
+
+  .sol__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: var(--space-3);
+    font-size: var(--text-sm);
+    font-weight: 550;
+    color: var(--accent-text);
+  }
+
+  .sol__more :global(svg) {
+    transition: transform var(--dur) var(--ease-out);
+  }
+
+  .sol:hover .sol__more :global(svg) {
+    transform: translateX(3px);
+  }
+
+  @media (min-width: 800px) {
+    .sol-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

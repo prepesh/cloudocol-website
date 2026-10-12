@@ -1,0 +1,251 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import DetailHero from '@/components/detail/DetailHero.astro';
+import ChecklistCard from '@/components/detail/ChecklistCard.astro';
+import FeatureGrid from '@/components/detail/FeatureGrid.astro';
+import ApproachSteps from '@/components/detail/ApproachSteps.astro';
+import LinkCard from '@/components/detail/LinkCard.astro';
+import FaqList from '@/components/detail/FaqList.astro';
+import PagerNav from '@/components/detail/PagerNav.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import ServiceVisual from '@/components/mockups/ServiceVisual.astro';
+import { services, type Service } from '@/data/services';
+import { productById, productDetails } from '@/data/products';
+import { industries } from '@/data/industries';
+
+export const getStaticPaths = (() => services.map((service) => ({ params: { slug: service.slug }, props: { service } }))) satisfies GetStaticPaths;
+
+interface Props {
+  service: Service;
+}
+
+const { service } = Astro.props;
+const index = services.indexOf(service);
+const prev = services[index - 1];
+const next = services[index + 1];
+const relatedSolutions = service.solutions.map((id) => productById(id)!).filter(Boolean);
+const relatedIndustries = industries.filter((i) => i.services.includes(service.id)).slice(0, 6);
+import { inline } from '@/config/content-utils';
+---
+
+<BaseLayout title={service.title} description={`${service.summary} ${service.tagline}`}>
+  <DetailHero
+    crumbs={[{ label: 'Services', href: '/services' }, { label: service.title }]}
+    eyebrow="Service"
+    icon={service.icon}
+    title={service.title}
+    lead={service.tagline}
+    primary={{ label: 'Discuss this service', href: `/contact?service=${service.id}` }}
+    secondary={{ label: 'See how we work', href: '/process' }}
+  >
+    <ul role="list" class="hero-tags">
+      {service.points.map((p) => <li class="tag">{p}</li>)}
+    </ul>
+    <div slot="visual" class="hero-visual">
+      <ServiceVisual visual={service.visual} />
+    </div>
+  </DetailHero>
+
+  <section class="section">
+    <div class="container split">
+      <div class="split__copy">
+        <p class="eyebrow" data-reveal>Overview</p>
+        <h2 class="h2 h2--md" data-reveal style="--reveal-i:1">{service.summary}</h2>
+        {
+          service.overview.map((p, i) => (
+            <p class={i === 0 ? 'lead' : 'muted'} data-reveal style={`--reveal-i:${i + 2}`}>
+              {p}
+            </p>
+          ))
+        }
+      </div>
+      <ChecklistCard title="Signs you need this" items={service.signs} />
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>What's included</p>
+        <h2 class="h2" data-reveal style="--reveal-i:1">Capabilities tailored to your goals.</h2>
+        <p class="lead" data-reveal style="--reveal-i:2">Every engagement is scoped to your needs. These are the areas we typically cover.</p>
+      </div>
+      <FeatureGrid items={service.deliverables} numbered />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>Our approach</p>
+        <h2 class="h2" data-reveal style="--reveal-i:1">How we deliver {inline(service.title)}.</h2>
+      </div>
+      <ApproachSteps steps={service.approach} />
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div class="stack">
+          <p class="eyebrow" data-reveal>Related solutions</p>
+          <h2 class="h2" data-reveal style="--reveal-i:1">Where this service is applied.</h2>
+        </div>
+        <a href="/solutions" class="btn btn--secondary head-btn" data-reveal style="--reveal-i:2">All solutions</a>
+      </div>
+      <ul role="list" class="cards">
+        {
+          relatedSolutions.map((p, i) => (
+            <li data-reveal style={`--reveal-i:${i}`}>
+              <LinkCard href={`/solutions/${productDetails[p.id].slug}`} icon={p.icon} eyebrow="Solution" title={p.label} body={p.description} />
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="industries">
+        <h3 class="industries__title">Industries we apply it in</h3>
+        <ul role="list" class="industries__list">
+          {
+            relatedIndustries.map((ind) => (
+              <li>
+                <a href={`/industries/${ind.slug}`} class="ind-chip">
+                  {ind.name}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container faq-wrap">
+      <div class="stack">
+        <p class="eyebrow" data-reveal>FAQ</p>
+        <h2 class="h2" data-reveal style="--reveal-i:1">Common questions.</h2>
+        <p class="muted" data-reveal style="--reveal-i:2">
+          Have another question? <a class="link" href={`/contact?service=${service.id}`}>Ask us directly</a>.
+        </p>
+      </div>
+      <FaqList items={service.faqs} />
+    </div>
+  </section>
+
+  <div class="rule-top">
+    <PagerNav
+      label="More services"
+      prev={prev && { label: prev.title, href: `/services/${prev.slug}` }}
+      next={next && { label: next.title, href: `/services/${next.slug}` }}
+    />
+  </div>
+
+  <CtaBand title={`Let's talk about ${inline(service.title)}.`} />
+</BaseLayout>
+
+<style>
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .hero-visual {
+    display: grid;
+    place-items: center;
+    min-height: 320px;
+    padding: var(--space-7) var(--space-5);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border);
+    background:
+      linear-gradient(to right, var(--border-subtle) 1px, transparent 1px) 0 0 / 24px 24px,
+      linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px) 0 0 / 24px 24px,
+      var(--surface);
+    box-shadow: var(--shadow-lg);
+    font-size: 13px;
+  }
+
+  .hero-visual :global(.sv) {
+    transform: scale(1.15);
+  }
+
+  .split {
+    display: grid;
+    gap: var(--space-7);
+    align-items: start;
+  }
+
+  .split__copy,
+  .stack {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .head-btn {
+    justify-self: start;
+  }
+
+  .cards {
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+
+  .industries {
+    margin-top: var(--space-7);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--border);
+  }
+
+  .industries__title {
+    font-size: var(--text-base);
+    margin-bottom: var(--space-4);
+  }
+
+  .industries__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .ind-chip {
+    display: inline-flex;
+    padding: 8px 14px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    transition:
+      border-color var(--dur-fast),
+      color var(--dur-fast);
+  }
+
+  .ind-chip:hover {
+    border-color: var(--accent-line);
+    color: var(--accent-text);
+  }
+
+  .faq-wrap {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 1024px) {
+    .split {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: var(--space-9);
+    }
+
+    .head-btn {
+      justify-self: end;
+    }
+
+    .faq-wrap {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: var(--space-9);
+    }
+  }
+</style>

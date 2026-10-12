@@ -1,0 +1,96 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import WorkCard from '@/components/WorkCard.astro';
+import { work } from '@/data/work';
+
+const [first, ...rest] = work;
+const hasPlaceholders = work.some((w) => w.placeholder);
+---
+
+<section id="work" class="section section--surface featured" aria-labelledby="work-title">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div class="featured__head">
+        <p class="eyebrow" data-reveal>Featured work</p>
+        <h2 id="work-title" class="h2" data-reveal style="--reveal-i:1">Challenge. Strategy. Solution. Outcome.</h2>
+      </div>
+      <div class="featured__intro" data-reveal style="--reveal-i:2">
+        <p class="lead">Every engagement follows the same discipline — from a clearly defined problem to a measurable result.</p>
+        {
+          hasPlaceholders && (
+            <p class="featured__note">
+              <Icon name="info" size={16} />
+              <span>
+                Detailed case studies are being prepared with client approval. Until then, the entries below are clearly labelled
+                placeholders that show the structure — not real clients or results.
+              </span>
+            </p>
+          )
+        }
+      </div>
+    </div>
+
+    <div class="featured__grid">
+      <div class="featured__lead" data-reveal><WorkCard study={first} featured /></div>
+      {
+        rest.map((study, i) => (
+          <div data-reveal style={`--reveal-i:${i + 1}`}>
+            <WorkCard study={study} />
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="featured__more">
+      <a href="/work" class="btn btn--secondary">
+        View all work
+        <Icon name="arrow-right" class="btn__arrow" />
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .featured__head,
+  .featured__intro {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .featured__note {
+    display: flex;
+    gap: 10px;
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    border: 1px dashed var(--border-strong);
+    font-size: var(--text-sm);
+    color: var(--text-2);
+  }
+
+  .featured__note :global(svg) {
+    flex: none;
+    margin-top: 2px;
+    color: var(--accent-text);
+  }
+
+  .featured__grid {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .featured__more {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--space-7);
+  }
+
+  @media (min-width: 800px) {
+    .featured__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .featured__lead {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

@@ -1,0 +1,602 @@
+---
+/**
+ * Theme-aware product interface mockup rendered from data. Built entirely
+ * with design tokens, so it follows the active site theme automatically.
+ */
+import type { ProductConcept } from '@/data/products';
+import Icon from '@/components/ui/Icon.astro';
+
+interface Props {
+  app: ProductConcept['app'];
+  class?: string;
+  /** Path shown in the faux address bar. */
+  path?: string;
+}
+
+const { app, class: className, path = 'overview' } = Astro.props;
+
+const W = 560;
+const H = 150;
+const PAD = 8;
+const all = [...app.series, ...app.compare];
+const min = Math.min(...all) * 0.92;
+const max = Math.max(...all) * 1.04;
+const x = (i: number, n: number) => PAD + (i * (W - PAD * 2)) / (n - 1);
+const y = (v: number) => H - PAD - ((v - min) / (max - min)) * (H - PAD * 2);
+
+// Smooth (Catmull-Rom → Bézier) path through the points.
+const linePath = (values: number[]) => {
+  const pts = values.map((v, i) => [x(i, values.length), y(v)] as const);
+  let d = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] ?? pts[i];
+    const p1 = pts[i];
+    const p2 = pts[i + 1];
+    const p3 = pts[i + 2] ?? p2;
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += ` C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
+  }
+  return d;
+};
+
+const main = linePath(app.series);
+const compare = linePath(app.compare);
+const area = `${main} L${x(app.series.length - 1, app.series.length)},${H} L${x(0, app.series.length)},${H} Z`;
+const lastX = x(app.series.length - 1, app.series.length);
+const lastY = y(app.series[app.series.length - 1]);
+const months = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+const gradientId = `grad-${app.name.toLowerCase().replace(/\W+/g, '-')}-${Math.round(Math.random() * 1e6)}`;
+---
+
+<div class:list={['mock', className]} role="img" aria-label={`Illustrative ${app.name} dashboard interface with sample data`}>
+  <div class="mock__chrome" aria-hidden="true">
+    <span class="mock__dots"><i></i><i></i><i></i></span>
+    <span class="mock__url"><Icon name="lock" size={11} /> app.concept/{path}</span>
+    <span class="mock__chrome-end"></span>
+  </div>
+  <div class="mock__body" aria-hidden="true">
+    <aside class="mock__side">
+      <div class="mock__brand"><span></span>{app.name}</div>
+      <ul>
+        {app.nav.map((item, i) => <li class:list={{ 'is-active': i === 0 }}>{item}</li>)}
+      </ul>
+      <div class="mock__side-foot">
+        <span class="mock__avatar"></span>
+        <span class="mock__line mock__line--short"></span>
+      </div>
+    </aside>
+    <div class="mock__main">
+      <div class="mock__head">
+        <div>
+          <p class="mock__title">{app.nav[0]}</p>
+          <p class="mock__sub">Last 12 months · Sample data</p>
+        </div>
+        <div class="mock__head-actions">
+          <span class="mock__pill">12M</span>
+          <span class="mock__btn">Export</span>
+        </div>
+      </div>
+
+      <div class="mock__kpis">
+        {
+          app.kpis.map((k) => (
+            <div class="mock__kpi">
+              <p class="mock__kpi-label">{k.label}</p>
+              <p class="mock__kpi-value">{k.value}</p>
+              <p class:list={['mock__kpi-delta', { 'is-down': !k.up }]}>{k.delta}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="mock__card mock__chart">
+        <div class="mock__card-head">
+          <p>{app.chartLabel}</p>
+          <span class="mock__legend"><i class="l1"></i>This year <i class="l2"></i>Last year</span>
+        </div>
+        <div class="mock__plot">
+        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" class="mock__svg">
+          <defs>
+            <linearGradient id={gradientId} x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%" stop-color="var(--chart-1)" stop-opacity="0.22"></stop>
+              <stop offset="100%" stop-color="var(--chart-1)" stop-opacity="0"></stop>
+            </linearGradient>
+          </defs>
+          {[0.25, 0.5, 0.75].map((t) => <line x1="0" x2={W} y1={H * t} y2={H * t} class="mock__grid" />)}
+          <path d={compare} class="mock__compare" vector-effect="non-scaling-stroke"></path>
+          <path d={area} fill={`url(#${gradientId})`} class="mock__area"></path>
+          <path d={main} class="mock__line-path" vector-effect="non-scaling-stroke"></path>
+        </svg>
+        <span class="mock__dot" style={`left:${(lastX / W) * 100}%;top:${(lastY / H) * 100}%`}></span>
+        </div>
+        <div class="mock__axis">{months.map((m) => <span>{m}</span>)}</div>
+      </div>
+
+      <div class="mock__card mock__table">
+        <div class="mock__card-head">
+          <p>{app.tableTitle}</p>
+          <span class="mock__link">View all</span>
+        </div>
+        <table>
+          <thead>
+            <tr>{app.columns.map((c) => <th>{c}</th>)}</tr>
+          </thead>
+          <tbody>
+            {
+              app.rows.map((r) => (
+                <tr>
+                  <td>{r[0]}</td>
+                  <td>{r[1]}</td>
+                  <td class="mono">{r[2]}</td>
+                  <td>
+                    <span class:list={['mock__status', `is-${r[3].tone}`]}>{r[3].label}</span>
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .mock {
+    container-type: inline-size;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    font-size: 11px;
+    line-height: 1.35;
+    color: var(--text);
+    user-select: none;
+  }
+
+  .mock__chrome {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 34px;
+    padding: 0 12px;
+    border-bottom: 1px solid var(--border);
+    background: var(--fill);
+  }
+
+  .mock__dots {
+    display: flex;
+    gap: 5px;
+    flex: 1;
+  }
+
+  .mock__dots i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--border-strong);
+  }
+
+  .mock__url {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 12px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-muted);
+  }
+
+  .mock__chrome-end {
+    flex: 1;
+  }
+
+  .mock__body {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .mock__side {
+    display: none;
+    flex-direction: column;
+    gap: 14px;
+    padding: 14px 10px;
+    border-right: 1px solid var(--border);
+    background: var(--fill);
+  }
+
+  .mock__brand {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 6px;
+    font-weight: 600;
+    font-size: 11.5px;
+  }
+
+  .mock__brand span {
+    width: 16px;
+    height: 16px;
+    border-radius: 5px;
+    background: var(--accent);
+  }
+
+  .mock__side ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 2px;
+  }
+
+  .mock__side li {
+    position: relative;
+    padding: 6px 8px;
+    border-radius: 6px;
+    color: var(--text-muted);
+  }
+
+  .mock__side li.is-active {
+    background: var(--bg-elevated);
+    color: var(--text);
+    font-weight: 500;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .mock__side li.is-active::before {
+    content: '';
+    position: absolute;
+    left: -10px;
+    top: 7px;
+    bottom: 7px;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--accent);
+  }
+
+  .mock__side-foot {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 6px;
+  }
+
+  .mock__avatar {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--surface-3), var(--border-strong));
+  }
+
+  .mock__line {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--surface-3);
+    flex: 1;
+  }
+
+  .mock__main {
+    display: grid;
+    gap: 10px;
+    padding: 14px;
+    min-width: 0;
+  }
+
+  .mock__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mock__title {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .mock__sub {
+    color: var(--text-muted);
+    font-size: 10px;
+  }
+
+  .mock__head-actions {
+    display: flex;
+    gap: 6px;
+  }
+
+  .mock__pill,
+  .mock__btn {
+    padding: 4px 9px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    font-size: 10px;
+    font-weight: 500;
+  }
+
+  /* Illustrative button: tinted chip so tiny mockup text stays legible. */
+  .mock__btn {
+    background: var(--accent-soft);
+    border-color: var(--accent-line);
+    color: var(--accent-text-on-soft);
+    font-weight: 600;
+  }
+
+  .mock__kpis {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .mock__kpi:nth-child(3) {
+    display: none;
+  }
+
+  .mock__kpi,
+  .mock__card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-elevated);
+    padding: 10px;
+    min-width: 0;
+  }
+
+  .mock__kpi-label {
+    color: var(--text-muted);
+    font-size: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mock__kpi-value {
+    margin-top: 3px;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .mock__kpi-delta {
+    margin-top: 2px;
+    width: fit-content;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    color: var(--success);
+  }
+
+  .mock__kpi-delta.is-down {
+    color: var(--accent-text);
+  }
+
+  .mock__card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-weight: 550;
+  }
+
+  .mock__legend {
+    display: none;
+    align-items: center;
+    gap: 5px;
+    font-weight: 400;
+    font-size: 9.5px;
+    color: var(--text-muted);
+  }
+
+  .mock__legend i {
+    width: 8px;
+    height: 2px;
+    border-radius: 2px;
+    margin-left: 6px;
+  }
+
+  .mock__legend .l1 {
+    background: var(--chart-1);
+  }
+
+  .mock__legend .l2 {
+    background: var(--chart-3);
+  }
+
+  .mock__link {
+    font-size: 10px;
+    color: var(--accent-text);
+    font-weight: 500;
+  }
+
+  .mock__plot {
+    position: relative;
+  }
+
+  .mock__svg {
+    width: 100%;
+    height: 96px;
+    overflow: visible;
+  }
+
+  .mock__grid {
+    stroke: var(--chart-grid);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .mock__compare {
+    fill: none;
+    stroke: var(--chart-3);
+    stroke-width: 1.5;
+    stroke-dasharray: 3 4;
+  }
+
+  .mock__line-path {
+    fill: none;
+    stroke: var(--chart-1);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  .mock__dot {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--chart-1);
+    box-shadow: 0 0 0 3px var(--bg-elevated);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .mock__dot::after {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    border: 1px solid var(--chart-1);
+    opacity: 0;
+    animation: pulse 2.4s var(--ease-out) infinite;
+  }
+
+  @keyframes pulse {
+    0% {
+      opacity: 0.8;
+      transform: scale(0.6);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.6);
+    }
+  }
+
+  .mock__axis {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    padding: 0 4px;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: var(--text-muted);
+  }
+
+  .mock__table table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  .mock__table th,
+  .mock__table td {
+    padding: 6px 4px;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .mock__table th {
+    border-top: 0;
+    font-weight: 500;
+    font-size: 9.5px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .mock__table th:nth-child(2),
+  .mock__table td:nth-child(2) {
+    display: none;
+  }
+
+  .mock__table th:first-child {
+    width: 46%;
+  }
+
+  .mock__status {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: var(--radius-pill);
+    font-size: 9.5px;
+    font-weight: 500;
+    background: var(--surface-2);
+    color: var(--text-2);
+  }
+
+  .mock__status.is-ok {
+    background: var(--success-soft);
+    color: var(--success);
+  }
+
+  .mock__status.is-accent {
+    background: var(--accent-soft);
+    color: var(--accent-text-on-soft);
+  }
+
+  .mock__status.is-warn {
+    background: var(--warning-soft);
+    color: var(--warning);
+  }
+
+  /* Wipe-in animation. Replays whenever the mockup becomes displayed (e.g. tab switch). */
+  .mock__plot {
+    animation: wipe 1.6s var(--ease-out) 0.35s both;
+  }
+
+  @keyframes wipe {
+    from {
+      clip-path: inset(-20px 100% -20px -20px);
+    }
+    to {
+      clip-path: inset(-20px -20px -20px -20px);
+    }
+  }
+
+  @container (min-width: 520px) {
+    .mock__body {
+      grid-template-columns: 148px 1fr;
+    }
+
+    .mock__side {
+      display: flex;
+    }
+
+    .mock__kpis {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .mock__kpi:nth-child(3) {
+      display: block;
+    }
+
+    .mock__legend {
+      display: inline-flex;
+    }
+  }
+
+  @container (min-width: 640px) {
+    .mock__table th:nth-child(2),
+    .mock__table td:nth-child(2) {
+      display: table-cell;
+    }
+
+    .mock__table th:first-child {
+      width: 36%;
+    }
+
+    .mock__main {
+      padding: 18px;
+      gap: 12px;
+    }
+
+    .mock__svg {
+      height: 120px;
+    }
+  }
+</style>

@@ -1,0 +1,245 @@
+---
+import Logo from '@/components/ui/Logo.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { site } from '@/config/site';
+import { services } from '@/data/services';
+import { industries } from '@/data/industries';
+
+const year = new Date().getFullYear();
+
+const columns = [
+  {
+    title: 'Services',
+    links: services.map((s) => ({ label: s.title, href: `/services/${s.slug}` })),
+  },
+  {
+    title: 'Industries',
+    links: [
+      ...industries.slice(0, 5).map((i) => ({ label: i.name, href: `/industries/${i.slug}` })),
+      { label: 'All industries', href: '/industries' },
+    ],
+  },
+  {
+    title: 'Company',
+    links: [
+      { label: 'About', href: '/about' },
+      { label: 'Services', href: '/services' },
+      { label: 'Solutions', href: '/solutions' },
+      { label: 'Our process', href: '/process' },
+      { label: 'Featured work', href: '/work' },
+      { label: 'Insights', href: '/insights' },
+      { label: 'Contact', href: '/contact' },
+    ],
+  },
+];
+---
+
+<footer class="footer">
+  <div class="container">
+    <p class="footer__statement" data-reveal>
+      Understand the Problem. <span>Engineer the Solution.</span> Enable Growth.
+    </p>
+
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a href="/" aria-label="Cloudocol — home"><Logo /></a>
+        <p>
+          {site.legalName} transforms complex business challenges into intelligent digital solutions — from SaaS platforms and custom
+          software to AI automation and system integration.
+        </p>
+        <div class="footer__contact">
+          <a href={`mailto:${site.email}`} class="footer__email">
+            <Icon name="mail" size={16} />
+            {site.email}
+          </a>
+          <ul role="list" class="footer__social" aria-label="Social media">
+            {
+              site.social.map((s) => (
+                <li>
+                  <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`${s.label} (opens in a new tab)`}>
+                    <Icon name={s.icon} size={17} />
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+
+      {
+        columns.map((col) => (
+          <nav class="footer__col" aria-label={col.title}>
+            <h2>{col.title}</h2>
+            <ul role="list">
+              {col.links.map((l) => (
+                <li>
+                  <a href={l.href}>{l.label}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))
+      }
+    </div>
+
+    <div class="footer__base">
+      <p>© {year} {site.legalName} All rights reserved.</p>
+      <ul role="list">
+        <li><a href="/privacy">Privacy Policy</a></li>
+        <li><a href="/terms">Terms &amp; Conditions</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--border);
+    background: var(--bg);
+    padding-top: clamp(4rem, 3rem + 4vw, 7rem);
+    padding-bottom: var(--space-6);
+  }
+
+  .footer__statement {
+    max-width: 16ch;
+    font-size: var(--text-3xl);
+    line-height: 1.05;
+    letter-spacing: var(--tracking-tight);
+    font-weight: 600;
+    color: var(--text);
+    text-wrap: balance;
+  }
+
+  .footer__statement span {
+    color: var(--accent-display);
+  }
+
+  .footer__grid {
+    display: grid;
+    gap: var(--space-7) var(--space-6);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: clamp(3rem, 2rem + 4vw, 5.5rem);
+    padding-top: var(--space-7);
+    border-top: 1px solid var(--border);
+  }
+
+  .footer__brand {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: var(--space-5);
+    align-content: start;
+    max-width: 380px;
+  }
+
+  .footer__brand p {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .footer__contact {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .footer__email {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    width: fit-content;
+    border-bottom: 1px solid var(--border-strong);
+    padding-bottom: 2px;
+    transition: border-color var(--dur-fast);
+  }
+
+  .footer__email:hover {
+    border-color: var(--accent-display);
+  }
+
+  .footer__social {
+    display: flex;
+    gap: var(--space-2);
+  }
+
+  .footer__social a {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-btn);
+    border: 1px solid var(--border);
+    color: var(--text-2);
+    transition:
+      color var(--dur-fast),
+      border-color var(--dur-fast),
+      background-color var(--dur-fast);
+  }
+
+  .footer__social a:hover {
+    color: var(--accent-text);
+    border-color: var(--accent-line);
+    background: var(--accent-soft);
+  }
+
+  .footer__col h2 {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: var(--space-4);
+  }
+
+  .footer__col ul {
+    display: grid;
+    gap: 10px;
+  }
+
+  .footer__col a {
+    font-size: var(--text-sm);
+    color: var(--text-2);
+    transition: color var(--dur-fast);
+  }
+
+  .footer__col a:hover {
+    color: var(--accent-text);
+  }
+
+  .footer__base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-top: var(--space-8);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--border);
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+
+  .footer__base ul {
+    display: flex;
+    gap: var(--space-5);
+  }
+
+  .footer__base a:hover {
+    color: var(--text);
+  }
+
+  @media (min-width: 640px) {
+    .footer__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .footer__grid {
+      grid-template-columns: 1.6fr repeat(3, minmax(0, 1fr));
+    }
+
+    .footer__brand {
+      grid-column: auto;
+    }
+  }
+</style>

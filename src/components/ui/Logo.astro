@@ -1,0 +1,37 @@
+---
+interface Props {
+  class?: string;
+  /** Render the wordmark next to the mark. */
+  wordmark?: boolean;
+}
+const { class: className, wordmark = true } = Astro.props;
+---
+
+<span class:list={['logo', className]}>
+  <svg class="logo__mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false">
+    <rect width="32" height="32" rx="8" fill="var(--brand-orange)"></rect>
+    <path d="M21.6 11.2a7 7 0 1 0 0 9.6" fill="none" stroke="#171717" stroke-width="3.2" stroke-linecap="round"></path>
+    <circle cx="22.4" cy="16" r="2.2" fill="#171717"></circle>
+  </svg>
+  {wordmark && <span class="logo__word">Cloudocol</span>}
+</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text);
+  }
+
+  .logo__mark {
+    flex: none;
+  }
+
+  .logo__word {
+    font-size: 1.1875rem;
+    font-weight: 650;
+    letter-spacing: -0.035em;
+    line-height: 1;
+  }
+</style>

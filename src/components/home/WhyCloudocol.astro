@@ -1,0 +1,162 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import { reasons } from '@/data/why';
+---
+
+<section class="why" aria-labelledby="why-title">
+  <div class="why__glow" aria-hidden="true"></div>
+  <div class="container why__inner">
+    <div class="why__head">
+      <p class="eyebrow" data-reveal>Why Cloudocol</p>
+      <h2 id="why-title" class="why__title" data-reveal style="--reveal-i:1">
+        Beyond Code.<br /><span>Built Around Your Business.</span>
+      </h2>
+      <p class="why__lead" data-reveal style="--reveal-i:2">
+        We are a strategic technology partner — not just a team that writes code. Every decision is measured against one question: does
+        this move your business forward?
+      </p>
+      <a href="/about" class="btn btn--secondary why__btn" data-reveal style="--reveal-i:3">
+        How we work
+        <Icon name="arrow-right" class="btn__arrow" />
+      </a>
+    </div>
+
+    <ol class="why__list" role="list">
+      {
+        reasons.map((r, i) => (
+          <li data-reveal style={`--reveal-i:${i % 3}`}>
+            <span class="why__marker mono" aria-hidden="true">
+              <i />
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <h3>{r.title}</h3>
+            <p>{r.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .why {
+    /* Pinned to the dark palette in both themes; deeper than the dark page background. */
+    color-scheme: dark;
+    --bg-elevated: #1d1d1d; /* pinned graphite for this always-dark band */
+    position: relative;
+    overflow: hidden;
+    padding-block: var(--section-y);
+    background: var(--band);
+    color: var(--text);
+    border-block: 1px solid var(--band);
+  }
+
+  :global([data-theme='dark']) .why {
+    background: #101010;
+    border-color: var(--band-line-soft);
+  }
+
+  .why__glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(40% 55% at 0% 0%, var(--accent-glow), transparent 70%),
+      linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px) 0 0 / 96px 96px;
+    mask-image: linear-gradient(to bottom, #000, transparent 90%);
+    -webkit-mask-image: linear-gradient(to bottom, #000, transparent 90%);
+  }
+
+  .why__inner {
+    position: relative;
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .why__head {
+    display: grid;
+    gap: var(--space-5);
+    align-content: start;
+    justify-items: start;
+  }
+
+  .why__title {
+    font-size: var(--text-3xl);
+    line-height: 1.04;
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .why__title span {
+    color: var(--accent-display);
+  }
+
+  .why__lead {
+    font-size: var(--text-lg);
+    color: var(--text-2);
+    max-width: 46ch;
+  }
+
+  .why__btn {
+    background: transparent;
+  }
+
+  .why__list {
+    display: grid;
+    grid-template-columns: 1fr;
+    border-top: 1px solid var(--border);
+  }
+
+  .why__list li {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+    padding: var(--space-6) var(--space-2) var(--space-6) 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .why__marker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: var(--text-xs);
+    color: var(--accent-text);
+  }
+
+  .why__marker i {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    background: var(--accent);
+    box-shadow: 0 0 18px var(--accent-line);
+  }
+
+  .why__list h3 {
+    font-size: var(--text-xl);
+    letter-spacing: -0.025em;
+  }
+
+  .why__list p {
+    color: var(--text-muted);
+    max-width: 40ch;
+  }
+
+  @media (min-width: 720px) {
+    .why__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--space-6);
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .why__inner {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.5fr);
+      gap: var(--space-9);
+    }
+
+    .why__head {
+      position: sticky;
+      top: calc(var(--header-h) + 3rem);
+      align-self: start;
+    }
+  }
+</style>

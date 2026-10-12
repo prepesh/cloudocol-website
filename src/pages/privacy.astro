@@ -1,0 +1,68 @@
+---
+// NOTE: Have this policy reviewed by legal counsel for your jurisdiction before launch.
+import LegalLayout from '@/layouts/LegalLayout.astro';
+import { site } from '@/config/site';
+---
+
+<LegalLayout title="Privacy Policy" description={`How ${site.legalName} collects, uses, and protects personal information.`} updated="10 October 2026">
+  <p>
+    This Privacy Policy explains how {site.legalName} (“Cloudocol”, “we”, “us”) collects, uses, and protects personal information when
+    you visit this website or contact us.
+  </p>
+
+  <h2>Information we collect</h2>
+  <ul>
+    <li>
+      <strong>Information you provide.</strong> When you submit our inquiry form or email us, we receive the details you choose to share
+      — typically your name, work email, company, and a description of your project.
+    </li>
+    <li>
+      <strong>Technical information.</strong> Like most websites, our hosting provider may automatically process standard request data
+      such as IP address, browser type, and pages requested, in order to deliver and secure the site.
+    </li>
+  </ul>
+
+  <h2>Cookies and local storage</h2>
+  <p>
+    This website does not use advertising or tracking cookies. If you choose a light or dark theme, that preference is stored in your
+    browser’s local storage so the site remembers it on your next visit. You can clear it at any time through your browser settings.
+  </p>
+
+  <h2>How we use information</h2>
+  <ul>
+    <li>To respond to your inquiry and discuss a potential project.</li>
+    <li>To operate, maintain, and secure this website.</li>
+    <li>To meet legal or regulatory obligations.</li>
+  </ul>
+  <p>We do not sell your personal information.</p>
+
+  <h2>Sharing</h2>
+  <p>
+    We share information only with service providers that help us run this website and handle inquiries (for example, hosting, email,
+    and form-processing services), and only to the extent needed to provide those services, or where required by law.
+  </p>
+
+  <h2>Retention</h2>
+  <p>
+    We keep inquiry information for as long as needed to respond and to manage any resulting relationship, and then delete or anonymise
+    it unless we are required to keep it longer.
+  </p>
+
+  <h2>Your choices and rights</h2>
+  <p>
+    You may ask us to access, correct, or delete the personal information we hold about you, or object to how we use it. To make a
+    request, email <a href={`mailto:${site.email}`}>{site.email}</a>.
+  </p>
+
+  <h2>Security</h2>
+  <p>
+    We use reasonable technical and organisational measures to protect personal information. No method of transmission or storage is
+    completely secure, but we work to protect the information you share with us.
+  </p>
+
+  <h2>Changes to this policy</h2>
+  <p>We may update this policy from time to time. The “Last updated” date above shows when it was last revised.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about this policy can be sent to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+</LegalLayout>

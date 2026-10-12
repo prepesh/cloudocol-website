@@ -1,0 +1,162 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { readingTime, formatDate } from '@/config/content-utils';
+
+export const getStaticPaths = (async () => {
+  const posts = await getCollection('insights', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}) satisfies GetStaticPaths;
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const others = (await getCollection('insights', ({ data, id }) => !data.draft && id !== post.id)).slice(0, 2);
+---
+
+<BaseLayout title={post.data.title} description={post.data.description} type="article">
+  <article class="article">
+    <header class="container article__head">
+      <a href="/insights" class="article__back"><Icon name="arrow-left" size={16} /> All insights</a>
+      <p class="eyebrow">{post.data.topic}</p>
+      <h1 class="article__title">{post.data.title}</h1>
+      <p class="lead article__lead">{post.data.description}</p>
+      <p class="article__meta">
+        <span>{post.data.author}</span>
+        <span aria-hidden="true">·</span>
+        <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+        <span aria-hidden="true">·</span>
+        <span>{readingTime(post.body)}</span>
+      </p>
+    </header>
+    <div class="container">
+      <div class="prose article__body">
+        <Content />
+      </div>
+    </div>
+  </article>
+
+  {
+    others.length > 0 && (
+      <section class="section section--tight rule-top">
+        <div class="container">
+          <h2 class="h3 more-title">Keep reading</h2>
+          <ul role="list" class="more">
+            {others.map((o) => (
+              <li>
+                <a href={`/insights/${o.id}`}>
+                  <span class="mono">{o.data.topic}</span>
+                  <span class="more__title">{o.data.title}</span>
+                  <Icon name="arrow-right" size={18} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .article__head {
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+    padding-top: clamp(2rem, 1.5rem + 3vw, 4rem);
+    padding-bottom: var(--space-7);
+    max-width: calc(860px + var(--gutter) * 2);
+  }
+
+  .article__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+
+  .article__back:hover {
+    color: var(--text);
+  }
+
+  .article__title {
+    font-size: var(--text-3xl);
+    line-height: 1.06;
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .article__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--border);
+    width: 100%;
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+
+  .article__body {
+    margin-inline: auto;
+    padding-bottom: var(--section-y);
+    max-width: 68ch;
+  }
+
+  .article .container:has(.article__body) {
+    max-width: calc(860px + var(--gutter) * 2);
+  }
+
+  .article__body {
+    margin-inline: 0;
+  }
+
+  .more-title {
+    margin-bottom: var(--space-5);
+  }
+
+  .more {
+    border-top: 1px solid var(--border);
+  }
+
+  .more a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px var(--space-4);
+    align-items: center;
+    padding-block: var(--space-5);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .more .mono {
+    grid-column: 1;
+    font-size: var(--text-xs);
+    color: var(--accent-text);
+  }
+
+  .more__title {
+    grid-column: 1;
+    font-size: var(--text-lg);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .more a :global(svg) {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    color: var(--text-muted);
+    transition:
+      transform var(--dur) var(--ease-out),
+      color var(--dur);
+  }
+
+  .more a:hover :global(svg) {
+    color: var(--accent-display);
+    transform: translateX(3px);
+  }
+</style>
