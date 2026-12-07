@@ -1,0 +1,58 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+
+interface Props {
+  title: string;
+  items: string[];
+  icon?: string;
+}
+const { title, items, icon = 'circle-alert' } = Astro.props;
+---
+
+<div class="cl" data-reveal>
+  <h3 class="cl__title">{title}</h3>
+  <ul role="list">
+    {
+      items.map((item) => (
+        <li>
+          <Icon name={icon} size={18} />
+          <span>{item}</span>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .cl {
+    padding: var(--space-6);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border);
+    background:
+      radial-gradient(70% 60% at 100% 0%, var(--accent-soft), transparent 70%),
+      var(--bg-elevated);
+    box-shadow: var(--shadow-md);
+  }
+
+  .cl__title {
+    font-size: var(--text-md);
+    margin-bottom: var(--space-5);
+  }
+
+  .cl ul {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .cl li {
+    display: flex;
+    gap: 12px;
+    color: var(--text-2);
+  }
+
+  .cl li :global(svg) {
+    flex: none;
+    margin-top: 3px;
+    color: var(--accent-text);
+  }
+</style>

@@ -1,0 +1,527 @@
+---
+/** Small, theme-aware illustration for each service (used on cards and detail pages). */
+import Icon from '@/components/ui/Icon.astro';
+import type { Service } from '@/data/services';
+
+interface Props {
+  visual: Service['visual'];
+}
+const { visual } = Astro.props;
+---
+
+<div class="sv" aria-hidden="true">
+{visual === 'saas' && (
+  <div class="v-saas">
+    {[
+      ['Starter', '3 seats'],
+      ['Growth', '25 seats'],
+      ['Scale', 'Unlimited'],
+    ].map(([plan, seats], j) => (
+      <div class:list={['v-saas__plan', { 'is-on': j === 1 }]}>
+        <span class="v-saas__radio" />
+        <span>{plan}</span>
+        <span class="muted">{seats}</span>
+      </div>
+    ))}
+    <div class="v-saas__tenants">
+      <span>Tenants</span>
+      <div class="v-saas__bars">
+        {[38, 52, 46, 64, 58, 76, 88].map((h) => (
+          <i style={`height:${h}%`} />
+        ))}
+      </div>
+    </div>
+  </div>
+)}
+{visual === 'custom' && (
+  <div class="v-code">
+    <div class="v-code__bar">
+      <i />
+      <i />
+      <i />
+      <span class="mono">dashboard.ts</span>
+    </div>
+    <div class="v-code__lines">
+      {[
+        [18, 40, 22],
+        [30, 28],
+        [12, 52, 18],
+        [30, 34, 14],
+        [18, 22],
+        [44, 26],
+      ].map((line, j) => (
+        <div style={`padding-left:${j % 3 === 0 ? 0 : 14}px`}>
+          {line.map((w, k) => (
+            <i class={`t${(j + k) % 3}`} style={`width:${w}%`} />
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+)}
+{visual === 'ai' && (
+  <div class="v-ai">
+    <p class="v-ai__q">Which contracts renew in Q4?</p>
+    <div class="v-ai__a">
+      <span class="v-ai__spark">
+        <Icon name="sparkles" size={13} />
+      </span>
+      <div>
+        <p>Found 3 contracts in 214 documents:</p>
+        <ul>
+          <li>
+            Vendor services agreement <span class="mono">Oct 31</span>
+          </li>
+          <li>
+            Cloud hosting renewal <span class="mono">Nov 18</span>
+          </li>
+          <li>
+            Facilities maintenance <span class="mono">Dec 02</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="v-ai__input">
+      Ask about your documents…
+      <span>
+        <Icon name="arrow-up" size={12} strokeWidth={2.4} />
+      </span>
+    </div>
+  </div>
+)}
+{visual === 'integration' && (
+  <div class="v-int">
+    <svg viewBox="0 0 240 120" class="v-int__svg">
+      <path d="M120 60 L40 26" />
+      <path d="M120 60 L40 94" />
+      <path d="M120 60 L200 26" />
+      <path d="M120 60 L200 94" />
+    </svg>
+    <span class="v-int__hub">API</span>
+    {['Payments', 'Database', 'CRM', 'ERP'].map((n, j) => (
+      <span class={`v-int__node n${j}`}>{n}</span>
+    ))}
+  </div>
+)}
+{visual === 'ux' && (
+  <div class="v-ux">
+    {[0, 1, 2].map((j) => (
+      <div class:list={['v-ux__screen', { 'is-on': j === 1 }]}>
+        <i class="h" />
+        <i />
+        <i class="s" />
+        <i class="b" />
+      </div>
+    ))}
+  </div>
+)}
+{visual === 'transform' && (
+  <div class="v-tr">
+    <div class="v-tr__col">
+      <p class="mono">Before</p>
+      <span>Paper forms</span>
+      <span>Email approvals</span>
+      <span>Manual reports</span>
+    </div>
+    <span class="v-tr__arrow">
+      <Icon name="arrow-right" size={16} />
+    </span>
+    <div class="v-tr__col v-tr__col--after">
+      <p class="mono">After</p>
+      <span>Digital intake</span>
+      <span>Routed approvals</span>
+      <span>Live dashboards</span>
+    </div>
+  </div>
+)}
+</div>
+
+<style>
+  .sv {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    font-size: 11.5px;
+  }
+
+  /* ---- Mini visuals --------------------------------------------------- */
+  .v-saas {
+    width: min(100%, 280px);
+    display: grid;
+    gap: 6px;
+  }
+
+  .v-saas__plan {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    font-weight: 500;
+  }
+
+  .v-saas__plan.is-on {
+    border-color: var(--accent-display);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  .v-saas__radio {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border-strong);
+  }
+
+  .is-on .v-saas__radio {
+    border: 4px solid var(--accent);
+  }
+
+  .v-saas__tenants {
+    margin-top: 6px;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    color: var(--text-muted);
+  }
+
+  .v-saas__bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 5px;
+    height: 46px;
+    margin-top: 6px;
+  }
+
+  .v-saas__bars i {
+    flex: 1;
+    border-radius: 3px 3px 1px 1px;
+    background: var(--surface-3);
+  }
+
+  .v-saas__bars i:last-child {
+    background: var(--accent);
+  }
+
+  .v-code {
+    width: min(100%, 300px);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .v-code__bar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .v-code__bar i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--border-strong);
+  }
+
+  .v-code__bar span {
+    margin-left: 8px;
+    font-size: 10px;
+    color: var(--text-muted);
+  }
+
+  .v-code__lines {
+    display: grid;
+    gap: 7px;
+    padding: 12px;
+  }
+
+  .v-code__lines div {
+    display: flex;
+    gap: 5px;
+  }
+
+  .v-code__lines i {
+    height: 6px;
+    border-radius: 3px;
+  }
+
+  .v-code__lines .t0 {
+    background: var(--accent);
+    opacity: 0.85;
+  }
+
+  .v-code__lines .t1 {
+    background: var(--surface-3);
+  }
+
+  .v-code__lines .t2 {
+    background: var(--chart-3);
+    opacity: 0.6;
+  }
+
+  .v-ai {
+    width: min(100%, 300px);
+    display: grid;
+    gap: 10px;
+    align-self: center;
+  }
+
+  .v-ai__q {
+    justify-self: end;
+    max-width: 85%;
+    padding: 8px 11px;
+    border-radius: 12px 12px 3px 12px;
+    background: var(--surface-inverse);
+    color: var(--text-inverse);
+  }
+
+  .v-ai__a {
+    display: flex;
+    gap: 8px;
+    padding: 10px;
+    border-radius: 12px 12px 12px 3px;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .v-ai__a ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 6px;
+    display: grid;
+    gap: 4px;
+  }
+
+  .v-ai__a li {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 5px 7px;
+    border-radius: 6px;
+    background: var(--fill);
+    font-size: 10.5px;
+  }
+
+  .v-ai__a li span {
+    color: var(--accent-text);
+  }
+
+  .v-ai__spark {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .v-ai__input {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 6px 6px 12px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    color: var(--text-muted);
+  }
+
+  .v-ai__input span {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .v-int {
+    position: relative;
+    width: min(100%, 300px);
+    aspect-ratio: 2 / 1;
+  }
+
+  .v-int__svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .v-int__svg path {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-dasharray: 4 5;
+    animation: flow-dash 1.6s linear infinite;
+  }
+
+  @keyframes flow-dash {
+    to {
+      stroke-dashoffset: -18;
+    }
+  }
+
+  .v-int__hub,
+  .v-int__node {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    font-weight: 500;
+    white-space: nowrap;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .v-int__hub {
+    left: 50%;
+    top: 50%;
+    background: var(--accent-strong);
+    border-color: var(--accent-strong);
+    color: var(--on-accent);
+    font-family: var(--font-mono);
+    font-weight: 600;
+  }
+
+  .v-int__node.n0 {
+    left: 16.6%;
+    top: 21.6%;
+  }
+
+  .v-int__node.n1 {
+    left: 16.6%;
+    top: 78.3%;
+  }
+
+  .v-int__node.n2 {
+    left: 83.3%;
+    top: 21.6%;
+  }
+
+  .v-int__node.n3 {
+    left: 83.3%;
+    top: 78.3%;
+  }
+
+  .v-ux {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .v-ux__screen {
+    position: relative;
+    display: grid;
+    gap: 6px;
+    align-content: start;
+    width: 72px;
+    height: 108px;
+    padding: 9px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+  }
+
+  .v-ux__screen + .v-ux__screen::before {
+    content: '';
+    position: absolute;
+    right: 100%;
+    top: 50%;
+    width: 14px;
+    border-top: 1.5px dashed var(--border-strong);
+  }
+
+  .v-ux__screen.is-on {
+    border-color: var(--accent-display);
+    box-shadow:
+      0 0 0 3px var(--accent-soft),
+      var(--shadow-md);
+    transform: translateY(-6px);
+  }
+
+  .v-ux__screen i {
+    height: 5px;
+    border-radius: 3px;
+    background: var(--surface-3);
+  }
+
+  .v-ux__screen i.h {
+    width: 60%;
+    height: 7px;
+    background: var(--text-muted);
+    opacity: 0.6;
+  }
+
+  .v-ux__screen i.s {
+    width: 75%;
+  }
+
+  .v-ux__screen i.b {
+    margin-top: 18px;
+    height: 12px;
+    border-radius: 4px;
+    background: var(--border-strong);
+  }
+
+  .v-ux__screen.is-on i.b {
+    background: var(--accent);
+  }
+
+  .v-tr {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .v-tr__col {
+    display: grid;
+    gap: 6px;
+  }
+
+  .v-tr__col p {
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .v-tr__col span {
+    padding: 6px 10px;
+    border-radius: 7px;
+    border: 1px dashed var(--border-strong);
+    color: var(--text-muted);
+    text-decoration: line-through;
+    text-decoration-color: var(--border-strong);
+  }
+
+  .v-tr__col--after span {
+    border: 1px solid var(--accent-line);
+    background: var(--bg-elevated);
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .v-tr__arrow {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+</style>

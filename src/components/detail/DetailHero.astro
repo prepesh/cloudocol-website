@@ -1,0 +1,174 @@
+---
+/**
+ * Header for every detail page (services, solutions, industries, process).
+ * Optional `visual` slot renders a framed illustration beside the copy.
+ */
+import Breadcrumbs from '@/components/detail/Breadcrumbs.astro';
+import Icon from '@/components/ui/Icon.astro';
+
+interface Props {
+  crumbs: { label: string; href?: string }[];
+  eyebrow: string;
+  icon?: string;
+  title: string;
+  lead: string;
+  primary?: { label: string; href: string };
+  secondary?: { label: string; href: string };
+  note?: string;
+}
+
+const { crumbs, eyebrow, icon, title, lead, primary, secondary, note } = Astro.props;
+const hasVisual = Astro.slots.has('visual');
+---
+
+<section class:list={['dh', { 'dh--visual': hasVisual }]}>
+  <div class="dh__bg" aria-hidden="true"></div>
+  <div class="container dh__inner">
+    <div class="dh__copy">
+      <Breadcrumbs items={crumbs} />
+      <p class="dh__eyebrow">
+        {
+          icon && (
+            <span class="dh__icon">
+              <Icon name={icon} size={18} />
+            </span>
+          )
+        }
+        <span class="eyebrow">{eyebrow}</span>
+      </p>
+      <h1 class="dh__title">{title}</h1>
+      <p class="lead dh__lead">{lead}</p>
+      {
+        (primary || secondary) && (
+          <div class="dh__ctas">
+            {primary && (
+              <a href={primary.href} class="btn btn--primary btn--lg">
+                {primary.label}
+                <Icon name="arrow-right" class="btn__arrow" />
+              </a>
+            )}
+            {secondary && (
+              <a href={secondary.href} class="btn btn--secondary btn--lg">
+                {secondary.label}
+              </a>
+            )}
+          </div>
+        )
+      }
+      <slot />
+    </div>
+    {
+      hasVisual && (
+        <div class="dh__visual">
+          <slot name="visual" />
+          {note && <p class="dh__note">{note}</p>}
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .dh {
+    position: relative;
+    padding-top: clamp(2rem, 1.5rem + 3vw, 4rem);
+    padding-bottom: clamp(3rem, 2rem + 3vw, 5.5rem);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .dh__bg {
+    position: absolute;
+    inset: calc(var(--header-h) * -1) 0 0 0;
+    pointer-events: none;
+    background:
+      radial-gradient(50% 60% at 90% 0%, var(--accent-soft), transparent 70%),
+      linear-gradient(to right, var(--border-subtle) 1px, transparent 1px) 0 0 / 72px 72px,
+      linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px) 0 0 / 72px 72px;
+    mask-image: radial-gradient(90% 80% at 50% 0%, #000 30%, transparent 85%);
+    -webkit-mask-image: radial-gradient(90% 80% at 50% 0%, #000 30%, transparent 85%);
+  }
+
+  .dh__inner {
+    position: relative;
+    display: grid;
+    gap: var(--space-7);
+    align-items: center;
+  }
+
+  .dh__copy {
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+    animation: dh-in 800ms var(--ease-out) both;
+  }
+
+  @keyframes dh-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+
+  .dh__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+  }
+
+  .dh__icon {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-md);
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .dh__title {
+    max-width: 18ch;
+    font-size: var(--text-3xl);
+    line-height: 1.04;
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .dh__lead {
+    max-width: 56ch;
+  }
+
+  .dh__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+  }
+
+  @media (max-width: 479px) {
+    .dh__ctas .btn {
+      width: 100%;
+    }
+  }
+
+  .dh__visual {
+    position: relative;
+    display: grid;
+    gap: var(--space-3);
+    animation: dh-in 900ms var(--ease-out) 120ms both;
+  }
+
+  .dh__note {
+    justify-self: center;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  @media (min-width: 1024px) {
+    .dh--visual .dh__inner {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: var(--space-8);
+    }
+  }
+</style>

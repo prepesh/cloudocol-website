@@ -1,0 +1,305 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import { process } from '@/data/process';
+---
+
+<section id="process" class="section section--surface process" aria-labelledby="process-title" data-process>
+  <div class="container process__grid">
+    <div class="process__aside">
+      <div class="process__sticky">
+        <p class="eyebrow" data-reveal>Our problem-solving process</p>
+        <h2 id="process-title" class="h2" data-reveal style="--reveal-i:1">From first question to continuous improvement.</h2>
+        <p class="lead" data-reveal style="--reveal-i:2">
+          Six stages that keep every project anchored to the business problem — with clear checkpoints, so you always know what is
+          happening and why.
+        </p>
+        <a href="/process" class="btn btn--secondary process__btn" data-reveal style="--reveal-i:3">
+          See the full process
+          <Icon name="arrow-right" class="btn__arrow" />
+        </a>
+        <div class="process__now" aria-hidden="true" data-reveal style="--reveal-i:3">
+          <span class="process__now-n mono" data-process-n>01</span>
+          <div>
+            <p class="process__now-label">Current stage</p>
+            <p class="process__now-title" data-process-title>{process[0].title}</p>
+          </div>
+          <div class="process__segments">
+            {process.map((_, i) => <i class:list={{ 'is-on': i === 0 }} />)}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="steps">
+      <span class="steps__rail" aria-hidden="true"><span class="steps__fill"></span></span>
+      <ol class="steps__list" role="list">
+      {
+        process.map((s, i) => (
+          <li class:list={['step', { 'is-active': i === 0 }]} data-step={i}>
+            <span class="step__node mono" aria-hidden="true">
+              {s.n}
+            </span>
+            <div class="step__body">
+              <h3 class="step__title">
+                <span class="sr-only">Stage {s.n}: </span>
+                {s.title}
+              </h3>
+              <p class="step__summary">{s.summary}</p>
+              <ul role="list" class="step__detail">
+                {s.detail.map((d) => (
+                  <li class="tag">{d}</li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))
+      }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-process]');
+  if (root) {
+    const steps = Array.from(root.querySelectorAll<HTMLElement>('[data-step]'));
+    const list = root.querySelector<HTMLElement>('.steps')!;
+    const nEl = root.querySelector('[data-process-n]');
+    const titleEl = root.querySelector('[data-process-title]');
+    const segs = Array.from(root.querySelectorAll('.process__segments i'));
+    let active = -1;
+
+    const update = () => {
+      const mid = window.innerHeight * 0.55;
+      const rect = list.getBoundingClientRect();
+      const progress = Math.min(Math.max((mid - rect.top) / rect.height, 0), 1);
+      list.style.setProperty('--fill', progress.toFixed(4));
+
+      let index = 0;
+      steps.forEach((s, i) => {
+        if (s.getBoundingClientRect().top < mid) index = i;
+      });
+      if (index === active) return;
+      active = index;
+      steps.forEach((s, i) => {
+        s.classList.toggle('is-active', i === index);
+        s.classList.toggle('is-done', i < index);
+      });
+      segs.forEach((seg, i) => seg.classList.toggle('is-on', i <= index));
+      const title = steps[index].querySelector('.step__title')?.lastChild?.textContent?.trim() ?? '';
+      if (nEl) nEl.textContent = String(index + 1).padStart(2, '0');
+      if (titleEl) titleEl.textContent = title;
+    };
+
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(update);
+    };
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        window.addEventListener('scroll', onScroll, { passive: true });
+        update();
+      } else {
+        window.removeEventListener('scroll', onScroll);
+      }
+    });
+    io.observe(root);
+    root.classList.add('is-enhanced');
+  }
+</script>
+
+<style>
+  .process__grid {
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  .process__sticky {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .process__now {
+    display: none;
+  }
+
+  .process__btn {
+    justify-self: start;
+    margin-top: var(--space-2);
+  }
+
+  .steps {
+    --fill: 0;
+    position: relative;
+  }
+
+  .steps__list {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .steps__rail {
+    position: absolute;
+    left: 23px;
+    top: 28px;
+    bottom: 28px;
+    width: 2px;
+    background: var(--border);
+    border-radius: 2px;
+  }
+
+  .steps__fill {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    border-radius: inherit;
+    transform-origin: top;
+    transform: scaleY(var(--fill));
+  }
+
+  .step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: var(--space-5);
+    padding: var(--space-5) var(--space-5) var(--space-5) 0;
+    border-radius: var(--radius-lg);
+    transition:
+      background-color var(--dur) var(--ease-out),
+      box-shadow var(--dur) var(--ease-out);
+  }
+
+  .step__node {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elevated);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--text-muted);
+    transition:
+      background-color var(--dur) var(--ease-out),
+      border-color var(--dur) var(--ease-out),
+      color var(--dur) var(--ease-out),
+      box-shadow var(--dur) var(--ease-out);
+  }
+
+  .step__title {
+    font-size: var(--text-xl);
+    letter-spacing: -0.025em;
+    margin-top: 8px;
+  }
+
+  .step__summary {
+    margin-top: 6px;
+    color: var(--text-2);
+  }
+
+  .step__detail {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: var(--space-4);
+  }
+
+  /* Enhanced (JS) states */
+  .is-enhanced .step:not(.is-active) .step__summary {
+    color: var(--text-muted);
+  }
+
+  .is-enhanced .step.is-done .step__node {
+    border-color: var(--accent-line);
+    color: var(--accent-text);
+  }
+
+  .is-enhanced .step.is-active {
+    background: var(--bg-elevated);
+    box-shadow: var(--shadow-md);
+  }
+
+  .is-enhanced .step.is-active .step__node {
+    background: var(--accent-strong);
+    border-color: var(--accent-strong);
+    color: var(--on-accent);
+    box-shadow: 0 0 0 6px var(--accent-soft);
+  }
+
+  @media (min-width: 1024px) {
+    .process__grid {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: var(--space-9);
+    }
+
+    .process__sticky {
+      position: sticky;
+      top: calc(var(--header-h) + 3rem);
+    }
+
+    .process__now {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: var(--space-2) var(--space-5);
+      margin-top: var(--space-6);
+      padding: var(--space-5);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+    }
+
+    .process__now-n {
+      font-size: 3.25rem;
+      line-height: 1;
+      font-weight: 500;
+      letter-spacing: -0.05em;
+      color: var(--accent-display);
+    }
+
+    .process__now-label {
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-family: var(--font-mono);
+    }
+
+    .process__now-title {
+      font-size: var(--text-xl);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+    }
+
+    .process__segments {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+      margin-top: var(--space-3);
+    }
+
+    .process__segments i {
+      height: 4px;
+      border-radius: 2px;
+      background: var(--surface-3);
+      transition: background-color var(--dur) var(--ease-out);
+    }
+
+    .process__segments i.is-on {
+      background: var(--accent);
+    }
+
+    .step {
+      padding-block: var(--space-6);
+    }
+
+    .steps__list {
+      gap: var(--space-5);
+    }
+  }
+</style>

@@ -1,0 +1,223 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+
+interface Props {
+  /** `menu`: icon button with a popover (desktop). `segmented`: inline radio group (mobile menu). */
+  variant?: 'menu' | 'segmented';
+  id: string;
+}
+
+const { variant = 'menu', id } = Astro.props;
+const options = [
+  { value: 'light', label: 'Light', icon: 'sun' },
+  { value: 'dark', label: 'Dark', icon: 'moon' },
+  { value: 'system', label: 'System', icon: 'monitor' },
+];
+---
+
+{
+  variant === 'menu' ? (
+    <div class="theme-toggle" data-theme-menu>
+      <button
+        type="button"
+        class="theme-toggle__btn"
+        aria-haspopup="menu"
+        aria-expanded="false"
+        aria-controls={`${id}-menu`}
+        aria-label="Change color theme"
+        data-theme-trigger
+      >
+        <span class="theme-toggle__icon theme-toggle__icon--sun">
+          <Icon name="sun" size={18} />
+        </span>
+        <span class="theme-toggle__icon theme-toggle__icon--moon">
+          <Icon name="moon" size={18} />
+        </span>
+      </button>
+      <div class="theme-menu" id={`${id}-menu`} role="menu" aria-label="Color theme" hidden>
+        {options.map((o) => (
+          <button type="button" class="theme-menu__item" role="menuitemradio" aria-checked="false" data-theme-value={o.value} tabindex="-1">
+            <Icon name={o.icon} size={16} />
+            <span>{o.label}</span>
+            <Icon name="check" size={15} class="theme-menu__check" />
+          </button>
+        ))}
+      </div>
+    </div>
+  ) : (
+    <fieldset class="theme-seg">
+      <legend class="theme-seg__legend">Theme</legend>
+      <div class="theme-seg__track">
+        {options.map((o) => (
+          <label class="theme-seg__opt">
+            <input type="radio" name={id} value={o.value} data-theme-radio />
+            <Icon name={o.icon} size={16} />
+            <span>{o.label}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  )
+}
+
+<style>
+  .theme-toggle {
+    position: relative;
+  }
+
+  .theme-toggle__btn {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-btn);
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    color: var(--text-2);
+    transition:
+      border-color var(--dur) var(--ease-out),
+      color var(--dur) var(--ease-out),
+      background-color var(--dur) var(--ease-out);
+  }
+
+  .theme-toggle__btn:hover,
+  .theme-toggle__btn[aria-expanded='true'] {
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+
+  .theme-toggle__icon {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    transition:
+      transform 500ms var(--ease-out),
+      opacity 300ms var(--ease-out);
+  }
+
+  :global([data-theme='light']) .theme-toggle__icon--moon,
+  :global([data-theme='dark']) .theme-toggle__icon--sun {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.5);
+  }
+
+  .theme-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    z-index: 70;
+    min-width: 168px;
+    padding: 6px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    box-shadow: var(--shadow-lg);
+    transform-origin: top right;
+    animation: menu-in 180ms var(--ease-out);
+  }
+
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.98);
+    }
+  }
+
+  .theme-menu__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    font-size: var(--text-sm);
+    color: var(--text-2);
+    text-align: left;
+  }
+
+  .theme-menu__item:hover,
+  .theme-menu__item:focus-visible {
+    background: var(--surface-2);
+    color: var(--text);
+    outline-offset: -2px;
+  }
+
+  .theme-menu__item span {
+    flex: 1;
+  }
+
+  .theme-menu__item :global(.theme-menu__check) {
+    opacity: 0;
+    color: var(--accent-text);
+  }
+
+  .theme-menu__item[aria-checked='true'] {
+    color: var(--text);
+  }
+
+  .theme-menu__item[aria-checked='true'] :global(.theme-menu__check) {
+    opacity: 1;
+  }
+
+  /* Segmented */
+  .theme-seg {
+    border: 0;
+    padding: 0;
+    min-width: 0;
+  }
+
+  .theme-seg__legend {
+    margin-bottom: var(--space-3);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .theme-seg__track {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    padding: 4px;
+    border-radius: calc(var(--radius-btn) + 2px);
+    border: 1px solid var(--border);
+    background: var(--fill);
+  }
+
+  .theme-seg__opt {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 40px;
+    border-radius: calc(var(--radius-btn) - 2px);
+    font-size: var(--text-sm);
+    color: var(--text-2);
+    cursor: pointer;
+    transition:
+      background-color var(--dur) var(--ease-out),
+      color var(--dur) var(--ease-out);
+  }
+
+  .theme-seg__opt input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  .theme-seg__opt:has(input:checked) {
+    background: var(--bg-elevated);
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .theme-seg__opt:has(input:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+</style>

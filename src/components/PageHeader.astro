@@ -1,0 +1,66 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead?: string;
+}
+const { eyebrow, title, lead } = Astro.props;
+---
+
+<section class="page-header">
+  <div class="page-header__bg" aria-hidden="true"></div>
+  <div class="container page-header__inner">
+    <slot name="before" />
+    <p class="eyebrow">{eyebrow}</p>
+    <h1 class="page-header__title">{title}</h1>
+    {lead && <p class="lead page-header__lead">{lead}</p>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .page-header {
+    position: relative;
+    padding-top: clamp(3rem, 2rem + 4vw, 6rem);
+    padding-bottom: clamp(3rem, 2rem + 3vw, 5rem);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .page-header__bg {
+    position: absolute;
+    inset: calc(var(--header-h) * -1) 0 0 0;
+    pointer-events: none;
+    background:
+      radial-gradient(50% 60% at 90% 0%, var(--accent-soft), transparent 70%),
+      linear-gradient(to right, var(--border-subtle) 1px, transparent 1px) 0 0 / 72px 72px;
+    mask-image: linear-gradient(to bottom, #000, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, #000, transparent);
+  }
+
+  .page-header__inner {
+    position: relative;
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+    animation: ph-in 800ms var(--ease-out) both;
+  }
+
+  @keyframes ph-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+
+  .page-header__title {
+    max-width: 18ch;
+    font-size: var(--text-3xl);
+    line-height: 1.04;
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .page-header__lead {
+    max-width: 60ch;
+  }
+</style>

@@ -1,0 +1,64 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+
+interface Props {
+  title?: string;
+  body?: string;
+}
+const {
+  title = "Have a complex problem? Let's build the solution.",
+  body = 'Tell us about your business challenges, and we will explore how the right technology can move your business forward.',
+} = Astro.props;
+---
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="cta-band" data-reveal>
+      <div>
+        <h2 class="cta-band__title">{title}</h2>
+        <p class="cta-band__body">{body}</p>
+      </div>
+      <a href="/contact" class="btn btn--primary btn--lg">
+        Discuss Your Project
+        <Icon name="arrow-right" class="btn__arrow" />
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-band {
+    color-scheme: dark;
+    position: relative;
+    display: grid;
+    gap: var(--space-6);
+    align-items: center;
+    padding: clamp(1.75rem, 1rem + 3vw, 3.5rem);
+    border-radius: var(--radius-xl);
+    background:
+      radial-gradient(60% 120% at 100% 100%, var(--accent-glow), transparent 60%),
+      var(--band);
+    border: 1px solid var(--band-line-soft);
+    color: var(--text);
+    overflow: hidden;
+  }
+
+  .cta-band__title {
+    font-size: var(--text-2xl);
+    letter-spacing: var(--tracking-tight);
+    line-height: 1.1;
+    max-width: 22ch;
+  }
+
+  .cta-band__body {
+    margin-top: var(--space-3);
+    color: var(--text-muted);
+    max-width: 56ch;
+  }
+
+  @media (min-width: 900px) {
+    .cta-band {
+      grid-template-columns: 1fr auto;
+    }
+  }
+</style>

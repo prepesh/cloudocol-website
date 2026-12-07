@@ -1,0 +1,256 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import ServiceVisual from '@/components/mockups/ServiceVisual.astro';
+import { services } from '@/data/services';
+---
+
+<section id="services" class="section section--surface services" aria-labelledby="services-title">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div class="services__head">
+        <p class="eyebrow" data-reveal>Services &amp; capabilities</p>
+        <h2 id="services-title" class="h2" data-reveal style="--reveal-i:1">Intelligent Solutions. Engineered Around Your Business.</h2>
+      </div>
+      <p class="lead" data-reveal style="--reveal-i:2">
+        Six connected capabilities — used together or on their own — to plan, build, connect, and continuously improve the software your
+        business runs on.
+      </p>
+    </div>
+
+    <ul class="bento" role="list">
+      {
+        services.map((s, i) => (
+          <li id={`service-${s.id}`} class:list={['svc', `svc--${s.id}`]} data-reveal style={`--reveal-i:${i % 3}`}>
+            <div class="svc__visual" aria-hidden="true">
+              <ServiceVisual visual={s.visual} />
+            </div>
+            <div class="svc__body">
+              <span class="svc__icon">
+                <Icon name={s.icon} size={20} />
+              </span>
+              <h3 class="svc__title">{s.title}</h3>
+              <p class="svc__summary">{s.summary}</p>
+              <ul class="svc__points" role="list">
+                {s.points.map((p) => (
+                  <li class="tag">{p}</li>
+                ))}
+              </ul>
+              <a href={`/services/${s.slug}`} class="svc__link">
+                Explore service
+                <span class="sr-only">: {s.title}</span>
+                <Icon name="arrow-right" size={16} />
+              </a>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="services__more">
+      <a href="/services" class="btn btn--secondary">
+        View all services
+        <Icon name="arrow-right" class="btn__arrow" />
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .services__head {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .services__more {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--space-7);
+  }
+
+  .bento {
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: 1fr;
+  }
+
+  .svc {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    overflow: hidden;
+    transition:
+      border-color var(--dur) var(--ease-out),
+      box-shadow var(--dur) var(--ease-out),
+      transform var(--dur) var(--ease-out);
+  }
+
+  .svc:hover,
+  .svc:focus-within {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-md);
+  }
+
+  .svc__visual {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 190px;
+    padding: var(--space-5);
+    background:
+      linear-gradient(to right, var(--border-subtle) 1px, transparent 1px) 0 0 / 24px 24px,
+      linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px) 0 0 / 24px 24px,
+      var(--fill);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    font-size: 11.5px;
+  }
+
+  .svc__visual > * {
+    transition: transform 600ms var(--ease-out);
+  }
+
+  .svc:hover .svc__visual > * {
+    transform: translateY(-4px) scale(1.015);
+  }
+
+  .svc__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    flex: 1;
+  }
+
+  .svc__icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    color: var(--text);
+    transition:
+      background-color var(--dur),
+      color var(--dur),
+      border-color var(--dur);
+  }
+
+  .svc:hover .svc__icon {
+    background: var(--accent);
+    border-color: var(--accent-display);
+    color: var(--on-accent);
+  }
+
+  .svc__title {
+    font-size: var(--text-xl);
+    letter-spacing: -0.025em;
+  }
+
+  .svc__summary {
+    color: var(--text-muted);
+    max-width: 46ch;
+  }
+
+  .svc__points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: var(--space-1);
+  }
+
+  .svc__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: var(--space-3);
+    width: fit-content;
+    font-size: var(--text-sm);
+    font-weight: 550;
+    color: var(--accent-text);
+  }
+
+  .svc__link :global(svg) {
+    transition: transform var(--dur) var(--ease-out);
+  }
+
+  .svc__link:hover :global(svg) {
+    transform: translateX(3px);
+  }
+
+  .svc__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .svc__link:focus-visible {
+    outline: none;
+  }
+
+  .svc:has(.svc__link:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  @media (min-width: 720px) {
+    .bento {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1080px) {
+    .bento {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-template-areas:
+        'saas saas saas saas ai ai'
+        'custom custom integration integration ai ai'
+        'ux ux ux transform transform transform';
+    }
+
+    .svc--saas {
+      grid-area: saas;
+      flex-direction: row;
+    }
+
+    .svc--saas .svc__visual {
+      order: 2;
+      flex: 1.1;
+      border-bottom: 0;
+      border-left: 1px solid var(--border);
+    }
+
+    .svc--saas .svc__body {
+      flex: 1;
+      padding: var(--space-6);
+    }
+
+    .svc--ai {
+      grid-area: ai;
+    }
+
+    .svc--ai .svc__visual {
+      flex: 1;
+    }
+
+    .svc--custom {
+      grid-area: custom;
+    }
+
+    .svc--integration {
+      grid-area: integration;
+    }
+
+    .svc--ux {
+      grid-area: ux;
+    }
+
+    .svc--transform {
+      grid-area: transform;
+    }
+  }
+
+</style>
